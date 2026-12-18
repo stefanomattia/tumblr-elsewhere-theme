@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <!-- Elsewhere | A minimal photography-focused Tumblr theme. -->
 <html lang="en">
-  <head>
+  <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
     <meta charset="utf-8">
-    <title>{Title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {MobileAppHeaders}
+    <meta name="description" content="{MetaDescription}">
+    <title>{block:PostSummary}{PostSummary} | {/block:PostSummary}{block:TagPage}#{Tag} | {/block:TagPage}{block:SearchPage}{SearchQuery} | {/block:SearchPage}{Title}</title>
     <!-- Theme customization options -->
     <meta name="color:background" content="#ffffff">
     <meta name="color:text" content="#4B4B4B">
@@ -12,7 +15,6 @@
     <meta name="color:Post Metadata" content="#C8C8C8">
     <meta name="color:bold" content="#9CC515">
     <meta name="color:title background" content="#E2E2E2">
-    <meta name="color:title" content="#51B6A6">
     <meta name="image:background" content="" />
     <meta name="image:header" content="" />
     <!-- Layout customization -->
@@ -35,6 +37,8 @@
     <meta name="text:Instagram Name" content="">
     <link rel="shortcut icon" href="{Favicon}">
     <link rel="alternate" type="application/rss+xml" href="{RSS}">
+
+    {PostTypographyStyles}
 
     <!-- Original presentation styles and NPF compatibility -->
     <style type="text/css">
@@ -59,15 +63,7 @@ body {
     margin-bottom: 5px;
     overflow: visible;
 }
-.sidebar {
-    width: 225px;
-    margin: 960px;
-    padding: 0px;
-    margin-top: 50px;
-    margin-bottom: 5px;
-    position: fixed;
-    overflow: visible;
-}
+
 
 /* Keep legacy photos and NPF media within the wider post column. */
 .post-media img,
@@ -102,34 +98,29 @@ body {
 }
 /* NPF compatibility. Index-only rules preserve the original permalink view. */
 {block:IndexPage}
+  /* A photo-bearing NPF text post is image-first on index pages.
+     Suppress accompanying text regardless of whether it precedes or follows
+     the images, including paragraphs inside reblog trails. Keep media nodes. */
   {block:IfNotShowIndexCaptions}
-  /* Hide captions immediately following a top-level NPF image row. */
-  .npf-index > .npf_row ~ p {
-      display: none;
-  }
-  {/block:IfNotShowIndexCaptions}
-  /* Tumblr's legacy reblog HTML puts the source in a paragraph and
-  indents the photo inside a blockquote. */
-  .npf-index > p:has(> a.tumblr_blog),
-  .npf-index > .reblog-header,
-  .npf-index > .reblogged-from {
+  .npf-index:has(.npf_row img, .npf_col img, figure.tmblr-full img, > img)
+      p:not(:has(img, picture, video, iframe, audio)),
+  .npf-index:has(.npf_row img, .npf_col img, figure.tmblr-full img, > img)
+      :is(h1, h2, h3, h4, h5, h6, .reblog-header, .reblogged-from),
+  .npf-index:has(.npf_row img, .npf_col img, figure.tmblr-full img, > img)
+      blockquote:not(:has(img, picture, video, iframe, audio, figure)),
+  .entry:has(.npf-index .npf_row img, .npf-index figure.tmblr-full img)
+      > .post-media:has(.post-title) {
       display: none !important;
   }
-  .npf-index > blockquote:has(.npf_row) {
+  {/block:IfNotShowIndexCaptions}
+
+  /* Remove the indentation around reblogged photographic media without
+     removing the media itself or altering permalink-page reblog trails. */
+  .npf-index > blockquote:has(.npf_row, figure.tmblr-full) {
       margin: 0 !important;
       padding: 0 !important;
       border: 0 !important;
   }
-  {block:IfNotShowIndexCaptions}
-  /* Hide all caption paragraphs following images in legacy/NPF reblog trails.
-    Do not hide generic paragraphs: text posts must remain visible. */
-  .npf-index > blockquote:has(.npf_row) ~ p,
-  .npf-index > blockquote:has(figure.tmblr-full) ~ p,
-  .npf-index blockquote .npf_row ~ p,
-  .npf-index blockquote figure.tmblr-full ~ p {
-      display: none !important;
-  }
-  {/block:IfNotShowIndexCaptions}
   /* Match the configured photo column without distorting aspect ratios. */
   .npf-index .npf_row,
   .npf-index .npf_col,
@@ -147,16 +138,7 @@ body {
   }
 {/block:IndexPage}
 
-#header {
-    width: 100%;
-    height: 45px;
-    z-index: 1;
-    position: fixed;
-    top: 0px; left: 0px;
-    background: url({image:background}) {color:background} repeat;
-    margin-left: 300px;
-    padding-top: 50px;
-}
+
 a {
     text-decoration: none;
     color: {color:links};
@@ -194,29 +176,12 @@ a img {
     width: var(--post-width);
 }
 
-.text-style-1 {
-    color: {color:title};
-    font-family: arial black;
-    line-height: 21px;
-    letter-spacing: -2px;
-    text-transform: uppercase;
-    text-align: left;
-}
-.text-style-2 {
-    padding: 10px;
-    color: {color:link title};
-    font-family: {font:Title Font};
-    line-height: 21px;
-    font-weight: bold;
-    font-style: italic;
-    letter-spacing: -2px;
-    text-transform: uppercase;
-    text-align: right;
-}
+
+
 .site-heading {
     font-family: {font:Title Font};
 
-    color: {color:text title};
+    color: {color:links};
     line-height: 20px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -225,21 +190,15 @@ a img {
     background: {color:title background};
     padding: 5px;
 }
-.text-style-5 {
-    color: {color:title};
-    font-family: arial ;
-    line-height: 41px;
-    text-transform: lowercase;
-    text-align: right;
-}
+
 .post-title {
-    color: {color:title};
+    color: {color:text};
     font-family: {font:Title Font};
     line-height: 21px;
     text-align: left;
 }
 .text-style-7 {
-    color: {color:title};
+    color: {color:text};
     font-family: arial black;
     line-height: 81px;
     font-weight: bold;
@@ -258,47 +217,9 @@ a img {
     margin-bottom: -10px;
     width: var(--post-width);
 }
-.text-style-10 {
-    font-family: arial;
 
-    color: {color:text title};
-    line-height: 51px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
-    display: block;
-    background: {color:title background};
-    padding: 5px;
-    font-family: arial;
-    font-size: 40px;
-}
-/* Original triangle permalink beside each post. */
-.post-permalink {
-    position: absolute;
-    margin-left: -25px;
-    margin-top: 5px;
-    font-family: sans-serif;
-    font-size: 12px;
-    line-height: 1;
-}
-.post-permalink-link { transition: color 0.3s ease-in; }
 
-/* Post metadata and actions, beneath the post content/caption. */
-.post-meta {
-    width: var(--post-width);
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 6px 0 20px;
-    color: {color:Post Metadata};
-    font-family: inherit;
-    font-size: inherit;
-    font-style: italic;
-    letter-spacing: inherit;
-    line-height: 1.4;
-}
+
 .post-meta-details, .post-meta-actions {
     display: flex;
     align-items: center;
@@ -362,7 +283,7 @@ b, strong {
 /* Keep the site title independent of the generic link colour. */
 .site-title a,
 .site-title a:visited {
-    color: {color:text title};
+    color: {color:links};
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
@@ -505,27 +426,112 @@ ol.notes li.note blockquote {
 
 {/block:PermalinkPage}
 
-/* NPF quotations: match the theme's body typography. */
-.post-content p.npf_quote {
-    font-family: {font:Body Font};
-    font-size: var(--text-size);
-    font-weight: normal;
-    line-height: 1.6;
-    color: {color:text};
-    margin: 0 0 1.5em;
-}
-.post-content p.npf_quote b,
-.post-content p.npf_quote strong {
-    font-family: inherit;
-    font-size: 0.9em;
-    font-weight: normal;
-    font-style: italic;
-    text-transform: none;
-    color: inherit;
-}
 </style>
     <style type="text/css">
 body {cursor:default;}
+    </style>
+    <style type="text/css">
+/* Stage 2: responsive containment without changing desktop widths. */
+.site-container,
+.entry,
+.post-content,
+.footer,
+.quote-source {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.site-container {
+    width: min(var(--post-width), calc(100% - 32px));
+}
+@media (max-width: 672px) {
+    .site-container {
+        width: calc(100% - 32px);
+    }
+    .entry,
+    .post-content,
+    .footer,
+    .quote-source {
+        width: 100%;
+    }
+    .post-media img,
+    .post-content img,
+    .post-media iframe,
+    .post-content iframe,
+    .post-content video {
+        max-width: 100%;
+    }
+    .pagination table { max-width: 100%; }
+}
+/* Make keyboard navigation and the hover actions discoverable. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+img[tabindex="0"]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.entry:focus-within .photo-hover-actions {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    .photo-hover-actions { transition: none; }
+}
+    </style>
+    <style type="text/css">
+/* Stage 3B: only NPF-specific text and embedded content. */
+.post-content .npf_chat,
+.post-content .npf_link,
+.post-content .npf_link a {
+    font-family: {font:Body Font};
+    font-size: var(--text-size);
+    color: {color:text};
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.post-content .npf_chat {
+    white-space: pre-wrap;
+    margin: 0 0 1em;
+}
+.post-content .npf_link {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.post-content .npf_link a {
+    display: block;
+    max-width: 100%;
+    text-decoration: none;
+}
+.post-content .npf_link a:hover,
+.post-content .npf_link a:focus-visible {
+    text-decoration: underline;
+}
+/* Constrain embedded players, without forcing video ratios on audio/polls. */
+.post-content :is(iframe, video, audio, embed, object),
+.post-media :is(iframe, video, audio, embed, object) {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.post-content video,
+.post-media video {
+    height: auto;
+}
+.post-content audio,
+.post-media audio {
+    width: 100%;
+}
+.post-content .npf_video,
+.post-content .npf_audio,
+.post-content .npf_poll,
+.post-content .tmblr-embed,
+.post-content .tmblr-embed-wrap {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+    </style>
+    <style type="text/css">
+      {CustomCSS}
     </style>
   </head>
   <body>
@@ -536,7 +542,8 @@ body {cursor:default;}
       {/block:Description}
 
 
-      <!-- Post stream -->
+      <main id="main-content">
+    <!-- Post stream -->
       <!-- Post templates: legacy Tumblr post types and NPF text posts -->
       {block:Posts}
 
@@ -566,7 +573,7 @@ body {cursor:default;}
           <div class="entry">
             {block:IndexPage}
               <div class="post-media">
-                {LinkOpenTag}<img src="{PhotoURL-1280}" width="700" />{LinkCloseTag}
+                {LinkOpenTag}<img src="{PhotoURL-1280}" width="700" alt="{PhotoAlt}" />{LinkCloseTag}
               </div>
               {block:IfShowIndexCaptions}
                 {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
@@ -574,7 +581,7 @@ body {cursor:default;}
             {/block:IndexPage}
             {block:PermalinkPage}
               <div class="post-media">
-                {LinkOpenTag}<img src="{PhotoURL-1280}" width="700" />{LinkCloseTag}
+                {LinkOpenTag}<img src="{PhotoURL-1280}" width="700" alt="{PhotoAlt}" />{LinkCloseTag}
               </div>
               {block:Caption}
                 <div class="caption">
@@ -689,6 +696,7 @@ body {cursor:default;}
     <div class="post-stream-end" aria-hidden="true"></div>
     <!-- Pagination: original layout preserved -->
     {block:IndexPage}
+    {block:Pagination}
       <div class="pagination">
         <table width="85%">
           <tr>
@@ -716,10 +724,12 @@ body {cursor:default;}
           </tr>
         </table>
       </div>
+    {/block:Pagination}
     {/block:IndexPage}
     <!-- end navigation section -->
+    </main>
     <span class="site-heading footer-navigation">
-      <a href="/">home</a> · <a href="/ask">ask</a> · <a href="/archive">archive</a>
+      <a href="/">home</a>{block:AskEnabled} · <a href="/ask">ask</a>{/block:AskEnabled} · <a href="/archive">archive</a>
       {block:HasPages}
         {block:Pages} · <a href="{URL}">{Label}</a>{/block:Pages}
       {/block:HasPages}

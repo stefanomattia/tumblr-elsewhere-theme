@@ -57,6 +57,42 @@ The controls remain visible on touch devices, where ordinary hover is unavailabl
 
 **Disabled:** The hover box is replaced by a row below each post with its relative publication date, note count, and native Reblog and Like buttons. The note count links to the post's notes. The older triangle permalink control is no longer used.
 
+## Tumblr compatibility
+
+Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
+
+These features are included alongside responsive layout and NPF presentation improvements.
+
+## Tumblr compatibility
+
+Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
+
+These features are included alongside responsive layout and NPF presentation improvements.
+
+## Responsive layout and accessibility
+
+The theme retains its configured desktop post width but constrains the layout on viewports narrower than 672px, with 16px side gutters. Legacy photo posts include Tumblr's `{PhotoAlt}` text; image, video, and embedded content are constrained to their containers. The post stream and pagination are grouped in a semantic `<main>` landmark. Keyboard focus outlines and focus-revealed post controls have also been added, and hover-action transitions respect reduced-motion preferences.
+
+These changes should be checked on a real Tumblr blog, particularly at 320px, 375px, 768px, and desktop widths, with Minimal Look on and off. Accessibility is improved but not claimed to be fully audited; Tumblr's native controls and arbitrary embedded post HTML may need separate testing.
+
+## NPF index captions and reblogs
+
+When **Show Index Captions** is off, image-bearing NPF text posts hide accompanying paragraphs, headings, and reblog commentary on the index, whether the text comes before or after the images. Text-only posts are unaffected. When enabled, NPF text remains visible. Permalink pages always show the complete post and reblog trail. Legacy photo and photoset captions continue to use their existing Tumblr conditional blocks.
+
+This uses CSS `:has()` and recognises Tumblr's common NPF image containers. Unusual HTML with text and an image in the same paragraph, or custom markup outside these structures, may require further handling. Test a reblog with commentary before and after the photographs in both settings.
+
+## NPF typography and embedded media
+
+NPF chat and link elements inherit the configured Body Font, text size and colour. Link cards wrap long text without exceeding the post column. Embedded video, audio, iframes and other players are constrained to the available width; native Tumblr poll controls are deliberately left intact, with only their container width constrained. No new JavaScript or external dependencies were added.
+
+Check an NPF chat post, a link card with a long title, video and audio embeds, and a poll on desktop and mobile. Some third-party iframes set fixed internal dimensions that CSS outside the frame cannot fully control.
+
+## Code cleanup
+
+Removed unused CSS selectors inherited from earlier theme iterations: `#header`, `.sidebar`, `.text-style-1`, `.text-style-2`, `.text-style-5`, `.text-style-10`, `.post-permalink`, and `.post-permalink-link`. Retained `.text-style-7`, which is used for the legacy external-audio download link. No HTML templates, theme settings, or JavaScript behaviour were intentionally changed.
+
+The blog title uses the same link colour and Title Font as the footer navigation and social links. Post titles use the configured text colour. Separate Title and Text Title colour settings are not needed.
+
 ## JavaScript
 
 Elsewhere uses native browser JavaScript for the lightbox, photoset navigation, and hover-control positioning. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
@@ -80,4 +116,4 @@ Focused bug reports and pull requests are welcome. For rendering issues, include
 
 ## License
 
-Elsewhere is intended to be released under the [MIT License](LICENSE). Before publishing, replace `[Copyright Holder]` in `LICENSE` with the appropriate name or pseudonym and confirm that any code inherited from earlier themes permits redistribution under MIT.
+Elsewhere uses the [MIT License](LICENSE). Before publishing, replace `[Copyright Holder]` in `LICENSE` with the appropriate name or pseudonym and confirm that any code inherited from earlier themes permits redistribution under MIT.
