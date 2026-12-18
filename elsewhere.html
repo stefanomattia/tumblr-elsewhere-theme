@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Elsewhere | A minimal photography-focused Tumblr theme. -->
 <html lang="en">
-  <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <head>
     <meta charset="utf-8">
     <title>{Title}</title>
     <!-- Theme customization options -->
@@ -20,6 +20,8 @@
     <meta name="if:Minimal Look" content="1">
     <meta name="text:Post Width" content="640">
     <meta name="text:Text Size" content="13">
+    <meta name="font:Body Font" content="Times New Roman">
+    <meta name="font:Title Font" content="Arial">
     <!-- Footer lines: the second line is displayed in italics. -->
     <meta name="text:Footer Text" content="© {Title}. All rights reserved.">
     <meta name="text:Footer End Quote" content="Somewhere, elsewhere.">
@@ -42,7 +44,7 @@
     --photo-gap: 10px;
 }
 body {
-    font-family: times;
+    font-family: {font:Body Font};
     font-size: var(--text-size);
     color: {color:text};
     letter-spacing: 1px;
@@ -175,7 +177,7 @@ a img {
 }
 
 .footer {
-    font-family: times;
+    font-family: {font:Body Font};
 
     width: var(--post-width);
     padding: 5px;
@@ -203,7 +205,7 @@ a img {
 .text-style-2 {
     padding: 10px;
     color: {color:link title};
-    font-family: {font:link title};
+    font-family: {font:Title Font};
     line-height: 21px;
     font-weight: bold;
     font-style: italic;
@@ -212,7 +214,7 @@ a img {
     text-align: right;
 }
 .site-heading {
-    font-family: arial;
+    font-family: {font:Title Font};
 
     color: {color:text title};
     line-height: 20px;
@@ -232,7 +234,7 @@ a img {
 }
 .post-title {
     color: {color:title};
-    font-family: times;
+    font-family: {font:Title Font};
     line-height: 21px;
     text-align: left;
 }
@@ -310,6 +312,23 @@ a img {
     justify-content: center;
 }
 .post-meta-actions iframe, .post-meta-actions svg { display: block; }
+/* Align native Tumblr action widgets on the same horizontal centreline. */
+.post-meta > .post-meta-actions > .post-reblog,
+.post-meta > .post-meta-actions > .post-like {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 0;
+}
+.post-meta > .post-meta-actions .reblog_button,
+.post-meta > .post-meta-actions .like_button {
+    width: 20px;
+    height: 20px;
+    line-height: 0;
+}
+
 @media (max-width: 480px) {
     .post-meta { flex-wrap: wrap; }
 }
@@ -352,6 +371,7 @@ b, strong {
     height: 3em;
 }
 .pagination {
+    font-family: {font:Body Font};
     text-align: center;
 }
 
@@ -459,6 +479,32 @@ b, strong {
 .photo-hover-actions iframe, .photo-hover-actions svg { display: block; }
 @media (hover: none) { .photo-hover-actions { opacity: 1; visibility: visible; pointer-events: auto; } }
 {/block:IndexPage}
+
+/* Permalink page notes */
+{block:PermalinkPage}
+
+ol.notes {
+    margin: 30px 0 40px;
+    padding-left: 40px;
+}
+
+ol.notes > li.note {
+    margin-bottom: 4px;
+    line-height: 1.5;
+}
+
+ol.notes li.note img.avatar {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+ol.notes li.note blockquote {
+    margin: 12px 0 16px 40px;
+    line-height: 1.5;
+}
+
+{/block:PermalinkPage}
+
 </style>
     <style type="text/css">
 body {cursor:default;}
