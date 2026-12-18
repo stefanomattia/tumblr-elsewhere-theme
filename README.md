@@ -110,4 +110,4 @@ Focused bug reports and pull requests are welcome. For rendering issues, include
 
 ## License
 
-Elsewhere uses the [MIT License](LICENSE). Before publishing, replace `[Copyright Holder]` in `LICENSE` with the appropriate name or pseudonym and confirm that any code inherited from earlier themes permits redistribution under MIT.
+Elsewhere uses the [MIT License](LICENSE). 
