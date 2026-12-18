@@ -192,8 +192,6 @@ a img {
 }
 .post-content {
     width: var(--post-width);
-    font-family: {font:Body Font};
-    color: {color:text};
 }
 
 .text-style-1 {
@@ -235,7 +233,7 @@ a img {
     text-align: right;
 }
 .post-title {
-    color: {color:text};
+    color: {color:title};
     font-family: {font:Title Font};
     line-height: 21px;
     text-align: left;
@@ -507,6 +505,24 @@ ol.notes li.note blockquote {
 
 {/block:PermalinkPage}
 
+/* NPF quotations: match the theme's body typography. */
+.post-content p.npf_quote {
+    font-family: {font:Body Font};
+    font-size: var(--text-size);
+    font-weight: normal;
+    line-height: 1.6;
+    color: {color:text};
+    margin: 0 0 1.5em;
+}
+.post-content p.npf_quote b,
+.post-content p.npf_quote strong {
+    font-family: inherit;
+    font-size: 0.9em;
+    font-weight: normal;
+    font-style: italic;
+    text-transform: none;
+    color: inherit;
+}
 </style>
     <style type="text/css">
 body {cursor:default;}
