@@ -34,9 +34,8 @@ If the standalone address redirects to Tumblr's internal blog view, check **Enab
 | **Show Index Captions** | Off | Shows or hides captions on the index page. |
 | **Post Width** | `640` | Controls the width of the post area. |
 | **Text Size** | `13` | Sets the text size. |
-| **Footer Text** | `All photos belong to their respective owners` | First footer line. |
-| **Footer End Quote** | `et in terra pax homínibus bonae voluntátis` | Italic second footer line. |
-| **Elsewhere GitHub URL** | `https://github.com/USERNAME/tumblr-elsewhere-theme` | Destination of the theme credit link. Replace `USERNAME` with the repository owner. |
+| **Footer Text** | `© {Title}. All rights reserved.` | First footer line. |
+| **Footer End Quote** | `Somewhere, elsewhere.` | Italic second footer line. |
 
 Additional options include colours for the background, text, links, hover state, post metadata, bold text, and title; typography settings; and optional Twitter, Flickr, Facebook, Website, YouTube and Instagram links.
 
@@ -51,10 +50,6 @@ Additional options include colours for the background, text, links, hover state,
 The controls remain visible on touch devices, where ordinary hover is unavailable. The date and note count below posts are hidden in this mode.
 
 **Disabled:** The hover box is replaced by a row below each post with its relative publication date, note count, and native Reblog and Like buttons. The note count links to the post's notes. The older triangle permalink control is no longer used.
-
-### Theme credit
-
-A discreet **Elsewhere theme** link appears at the bottom of the page, styled to match the italic footer quote. Its destination is fixed in `elsewhere.html` rather than exposed as a Tumblr customization option. Replace `USERNAME` in the footer link with your GitHub username before publishing. The link currently points to GitHub rather than Tumblr's Theme Garden.
 
 ## JavaScript
 
