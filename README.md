@@ -53,10 +53,6 @@ The controls remain visible on touch devices, where ordinary hover is unavailabl
 
 **Disabled:** The hover box is replaced by a row below each post with its relative publication date, note count, and native Reblog and Like buttons. The note count links to the post's notes. The older triangle permalink control is no longer used.
 
-### Theme credit
-
-A discreet **Elsewhere theme** link appears at the bottom of the page, styled to match the italic footer quote. Its destination is fixed in `elsewhere.html` rather than exposed as a Tumblr customization option. Replace `USERNAME` in the footer link with your GitHub username before publishing. The link currently points to GitHub rather than Tumblr's Theme Garden.
-
 ## JavaScript
 
 Elsewhere uses native browser JavaScript for the lightbox, photoset navigation, and hover-control positioning. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
