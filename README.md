@@ -54,7 +54,7 @@ The controls remain visible on touch devices, where ordinary hover is unavailabl
 
 ### Theme credit
 
-A discreet **Elsewhere theme** link appears at the bottom of the page, styled to match the italic footer quote. Its destination is controlled by **Elsewhere GitHub URL**. Set this to your real repository URL before publishing; the default `USERNAME` URL is only a placeholder. The link currently points to GitHub rather than Tumblr's Theme Garden.
+A discreet **Elsewhere theme** link appears at the bottom of the page, styled to match the italic footer quote. Its destination is fixed in `elsewhere.html` rather than exposed as a Tumblr customization option. Replace `USERNAME` in the footer link with your GitHub username before publishing. The link currently points to GitHub rather than Tumblr's Theme Garden.
 
 ## JavaScript
 
@@ -79,4 +79,4 @@ Focused bug reports and pull requests are welcome. For rendering issues, include
 
 ## License
 
-Elsewhere is intended to be released under the [MIT License](LICENSE).
+Elsewhere is intended to be released under the [MIT License](LICENSE). Before publishing, replace `[Copyright Holder]` in `LICENSE` with the appropriate name or pseudonym and confirm that any code inherited from earlier themes permits redistribution under MIT.
