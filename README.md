@@ -87,12 +87,6 @@ NPF chat and link elements inherit the configured Body Font, text size and colou
 
 Check an NPF chat post, a link card with a long title, video and audio embeds, and a poll on desktop and mobile. Some third-party iframes set fixed internal dimensions that CSS outside the frame cannot fully control.
 
-## Code cleanup
-
-Removed unused CSS selectors inherited from earlier theme iterations: `#header`, `.sidebar`, `.text-style-1`, `.text-style-2`, `.text-style-5`, `.text-style-10`, `.post-permalink`, and `.post-permalink-link`. Retained `.text-style-7`, which is used for the legacy external-audio download link. No HTML templates, theme settings, or JavaScript behaviour were intentionally changed.
-
-The blog title uses the same link colour and Title Font as the footer navigation and social links. Post titles use the configured text colour. Separate Title and Text Title colour settings are not needed.
-
 ## JavaScript
 
 Elsewhere uses native browser JavaScript for the lightbox, photoset navigation, and hover-control positioning. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
