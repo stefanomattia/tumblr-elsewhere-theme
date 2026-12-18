@@ -41,6 +41,10 @@ If the standalone address redirects to Tumblr's internal blog view, check **Enab
 
 Additional options include colours for the background, text, links, hover state, post metadata, bold text, and title; typography settings; and optional Twitter, Flickr, Facebook, Website, YouTube and Instagram links.
 
+### Static pages and text posts
+
+Text-post and custom-page titles use **Title Font** and the theme text colour. Their body content uses **Body Font** and the theme text colour, consistent with captions. Custom HTML or inline formatting in a Tumblr page may override these styles.
+
 ### Minimal Look
 
 **Enabled (default):** Hovering over a photograph reveals a small control box aligned flush with its top-right corner. Text-only posts have a corresponding hover control area. The controls are:
