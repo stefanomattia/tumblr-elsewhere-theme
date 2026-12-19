@@ -1,4 +1,4 @@
-![Elsewhere theme on a Tumblr blog](screenshots/elsewhere-light.png)
+![Elsewhere theme on a Tumblr blog](screenshots/elsewhere-light-dark.png)
 
 # Elsewhere
 
@@ -49,9 +49,9 @@ Additional options include colours for the background, text, links, hover state,
 
 ### Appearance
 
-**Light (default)** uses the colours and background image configured in the customisation panel.
+**Light (default)** uses the colours and background image configured in the customisation panel [screenshot](screenshots/elsewhere-light.png).
 
-**Dark** replaces all configured colours with a built-in dark palette and hides the background image. Fonts, sizes and layout are unchanged. The colour settings remain in the panel but have no effect in this mode [See the Dark appearance](screenshots/elsewhere-dark.png).
+**Dark** replaces all configured colours with a built-in dark palette and hides the background image. Fonts, sizes and layout are unchanged. The colour settings remain in the panel but have no effect in this mode [screenshot](screenshots/elsewhere-dark.png).
 
 **Match device** uses the configured colours on devices set to light mode and the dark palette on devices set to dark mode.
 
