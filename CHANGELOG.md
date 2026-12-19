@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.3.0
+
+A feature release. With the default settings, existing blogs look the same as in v1.2.1.
+
+### Added
+
+- **Appearance** setting with three options: **Light** (default, your configured colours), **Dark** (a built-in dark palette that replaces the configured colours and hides the background image; fonts, sizes and layout are unchanged) and **Match device** (follows the visitor's light or dark device setting).
+- **Show Post Tags** setting (off by default): shows the post's tags on its post page, each linking to the blog's page for that tag.
+- **Tags** colour setting for the tag links.
+
+### Changed
+
+- All theme colours are now defined once as CSS variables at the top of the stylesheet.
+- The audio player background now follows the page background instead of being fixed white.
+
+### Fixed
+
+- In Dark and Match device modes, Tumblr's embedded controls and buttons keep a transparent background instead of showing a white box.
+
+### Documentation
+
+- README updated with the Appearance and Show Post Tags settings, the dark palette and new testing steps.
+
 ## v1.2.1
 
 A small bug-fix release.

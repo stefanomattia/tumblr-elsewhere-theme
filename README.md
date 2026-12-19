@@ -7,12 +7,14 @@ Elsewhere gives photographs room to breathe. It supports older Tumblr posts alon
 ## Features
 
 - Minimal, adjustable-width layout with configurable text size, colours and fonts.
+- Light, Dark and Match device appearances.
 - Support for legacy photo posts and photosets, text posts, and NPF images and reblogs.
 - Image lightbox, including navigation and swipe gestures for legacy photosets.
 - **Minimal Look** option for hover-based or traditional post controls.
 - Native Tumblr Like and Reblog buttons, with a chain-link permalink icon.
 - Optional captions on the index page; captions remain available on individual post pages.
 - Pagination, tag and search page headings, footer text, and optional social links.
+- Optional tag links on individual post pages.
 - No external JavaScript libraries required by the theme.
 
 ## Installation
@@ -30,8 +32,10 @@ If the standalone address redirects to Tumblr's internal blog view, check **Enab
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
+| **Appearance** | Light | Light uses your configured colours. Dark uses a built-in dark palette. Match device follows the visitor's light or dark device setting. |
 | **Minimal Look** | On | Switches between hover controls and the metadata row below posts. |
 | **Show Index Captions** | Off | Shows or hides captions on the index page. |
+| **Show Post Tags** | Off | Shows the post's tags on its post page. Each tag links to the blog's page for that tag. |
 | **Post Width** | `640` | Controls the width of the post area. |
 | **Text Size** | `13` | Sets the text size. |
 | **Body Font** | Times New Roman | Font for body text, captions, footer text, quote, Elsewhere theme credit and pagination. |
@@ -39,7 +43,31 @@ If the standalone address redirects to Tumblr's internal blog view, check **Enab
 | **Footer Text** | *(blank)* | First footer line. Leave blank to show `© [blog title]. All rights reserved.` |
 | **Footer End Quote** | `Somewhere, elsewhere.` | Italic second footer line. |
 
-Additional options include colours for the background, text, links, hover state, post metadata, bold text, and title; typography settings; and optional Twitter, Flickr, Facebook, Website, YouTube and Instagram links.
+Additional options include colours for the background, text, links, hover state, post metadata, bold text, title background and tags; typography settings; and optional Twitter, Flickr, Facebook, Website, YouTube and Instagram links.
+
+### Appearance
+
+**Light (default)** uses the colours and background image configured in the customisation panel.
+
+**Dark** replaces all configured colours with a built-in dark palette and hides the background image. Fonts, sizes and layout are unchanged. The colour settings remain in the panel but have no effect in this mode.
+
+**Match device** uses the configured colours on devices set to light mode and the dark palette on devices set to dark mode.
+
+| Colour | Dark value |
+| --- | --- |
+| Background, title background | `#111111` |
+| Text, links | `#cfcfcf` |
+| Bold | `#e0e0e0` |
+| Hover | `#5a5a5a` |
+| Post metadata, tags | `#6e6e6e` |
+
+To change the dark palette, edit the `:root.appearance-dark` block and the matching `prefers-color-scheme: dark` block at the top of the stylesheet.
+
+Some content is styled by Tumblr or third parties rather than by the theme, such as NPF link cards, polls, reblog trails and embedded players. These may keep a light appearance in Dark mode. Tumblr's own controls and buttons keep their grey icons.
+
+### Post tags
+
+When **Show Post Tags** is on, each post page lists its tags below the post, as `#tag` links in the **Tags** colour, using **Body Font** in italics. Each tag opens the blog's page for that tag. Long tag lists wrap onto more lines on narrow screens. Posts without tags show nothing.
 
 ### Static pages and text posts
 
@@ -61,7 +89,7 @@ The controls remain visible on touch devices, where ordinary hover is unavailabl
 
 Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface; these styles load after the theme's own, so they can override it. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
 
-Tag pages show the tag name above the posts. Search pages show the number of results and a short message when nothing is found. On individual post pages, legacy posts with a content source show a source line above the notes.
+Tag pages show the tag name above the posts. Search pages show the number of results and a short message when nothing is found. On individual post pages, legacy posts with a content source show a source line above the notes, followed by the post's tags when **Show Post Tags** is on.
 
 ## Responsive layout and accessibility
 
@@ -93,6 +121,8 @@ Tumblr renders legacy and NPF posts differently. Before publishing a new version
 - A legacy photoset, including lightbox navigation and swiping on a touch device.
 - A text-only post and an individual permalink page.
 - A tag page and a search with no results.
+- **Show Post Tags** on a post page with several tags, on and off.
+- Each **Appearance** option, including **Match device** with the device in light and dark mode, and Tumblr's controls in the top-right corner.
 - Both **Minimal Look** modes, on desktop and touch devices.
 - Like and Reblog buttons while logged into Tumblr.
 - The footer credit and its GitHub destination.
