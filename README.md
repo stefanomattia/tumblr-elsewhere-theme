@@ -51,7 +51,7 @@ Additional options include colours for the background, text, links, hover state,
 
 **Light (default)** uses the colours and background image configured in the customisation panel.
 
-**Dark** replaces all configured colours with a built-in dark palette and hides the background image. Fonts, sizes and layout are unchanged. The colour settings remain in the panel but have no effect in this mode.
+**Dark** replaces all configured colours with a built-in dark palette and hides the background image. Fonts, sizes and layout are unchanged. The colour settings remain in the panel but have no effect in this mode [See the Dark appearance](screenshots/elsewhere-dark.png).
 
 **Match device** uses the configured colours on devices set to light mode and the dark palette on devices set to dark mode.
 
