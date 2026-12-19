@@ -1,0 +1,53 @@
+# Changelog
+
+## v1.2.0
+
+A bug-fix, standards and cleanup release. The layout and appearance of existing pages are unchanged, apart from the small visible changes listed below.
+
+### Fixed
+
+- Metadata row and audio player no longer overflow the screen on phones when **Minimal Look** is off.
+- Chat posts: lines without a label are no longer dropped, and the chat markup is now correctly nested.
+- Audio posts now use the correct `{AudioPlayerGrey}` variable.
+- Footer: the default first line now shows the blog title correctly. **Footer Text** is blank by default; leave it blank to show `© [blog title]. All rights reserved.`
+- Avatars and reblog-header icons no longer open the lightbox or receive the hover actions.
+- Legacy video embeds now scale proportionally (16:9) on narrow screens instead of keeping a fixed height.
+
+### Added
+
+- Tag pages show the tag name above the posts.
+- Search pages show the number of results, and a short message when nothing is found.
+- Individual post pages show a source line for legacy posts with a content source.
+- Swipe left and right to move through photoset galleries in the lightbox on touch devices.
+- Legacy photos and photosets include their real width and height, reducing layout shifts while images load.
+
+### Changed
+
+- The blog title is now an `<h1>` inside a `<header>`. Its appearance is unchanged.
+- Pagination uses a flex layout instead of a table, with the same proportions.
+- Deprecated markup removed: `<center>` and inline styles replaced by CSS classes.
+- Long URLs in captions now wrap instead of widening the page.
+- The lightbox fits the visible area on mobile browsers, so photos are no longer hidden behind browser toolbars.
+- In photoset galleries, the main photo is now exactly centred.
+- Previous/next lightbox buttons appear as clean arrows when reached with the keyboard.
+- Link colour fades both on hover and when the pointer moves away.
+- Lightbox styles and the pointer cursor on photos now apply on index pages only.
+- The audio Download link now has an Arial fallback font.
+- `rel="icon"` replaces `rel="shortcut icon"`.
+
+### Code cleanup
+
+- All theme CSS merged into one organised stylesheet in nine sections; `{CustomCSS}` stays last so it can override the theme.
+- Duplicate and redundant rules merged or removed.
+- The two scripts merged into one readable script with `setUpHoverActions()` and `setUpLightbox()`.
+- Consistent indentation and formatting across HTML, CSS and JavaScript.
+- Unused wrappers and development comments removed.
+
+### Documentation
+
+- README updated for the new footer default, tag and search headings, source line, swipe gestures and responsive changes.
+- Duplicated "Tumblr compatibility" section removed from the README.
+
+### Upgrade note
+
+If your **Footer Text** setting still contains the old literal `© {Title}. All rights reserved.`, clear the field to use the new default.

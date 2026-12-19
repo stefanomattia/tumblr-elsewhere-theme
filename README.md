@@ -8,11 +8,11 @@ Elsewhere gives photographs room to breathe. It supports older Tumblr posts alon
 
 - Minimal, adjustable-width layout with configurable text size, colours and fonts.
 - Support for legacy photo posts and photosets, text posts, and NPF images and reblogs.
-- Image lightbox, including navigation for legacy photosets.
+- Image lightbox, including navigation and swipe gestures for legacy photosets.
 - **Minimal Look** option for hover-based or traditional post controls.
 - Native Tumblr Like and Reblog buttons, with a chain-link permalink icon.
 - Optional captions on the index page; captions remain available on individual post pages.
-- Pagination, footer text, and optional social links.
+- Pagination, tag and search page headings, footer text, and optional social links.
 - No external JavaScript libraries required by the theme.
 
 ## Installation
@@ -36,7 +36,7 @@ If the standalone address redirects to Tumblr's internal blog view, check **Enab
 | **Text Size** | `13` | Sets the text size. |
 | **Body Font** | Times New Roman | Font for body text, captions, footer text, quote, Elsewhere theme credit and pagination. |
 | **Title Font** | Arial | Font for site headings, post titles, title links and footer navigation/social links. |
-| **Footer Text** | `© {Title}. All rights reserved.` | First footer line. |
+| **Footer Text** | *(blank)* | First footer line. Leave blank to show `© [blog title]. All rights reserved.` |
 | **Footer End Quote** | `Somewhere, elsewhere.` | Italic second footer line. |
 
 Additional options include colours for the background, text, links, hover state, post metadata, bold text, and title; typography settings; and optional Twitter, Flickr, Facebook, Website, YouTube and Instagram links.
@@ -49,7 +49,7 @@ Text-post and custom-page titles use **Title Font** and the theme text colour. T
 
 **Enabled (default):** Hovering over a photograph reveals a small control box aligned flush with its top-right corner. Text-only posts have a corresponding hover control area. The controls are:
 
-1. **Chain link:** Opens the individual post permalink. The SVG icon is displayed at its natural orientation (0° rotation).
+1. **Chain link:** Opens the individual post permalink.
 2. **Reblog:** Tumblr's native Reblog button.
 3. **Like:** Tumblr's native Like button.
 
@@ -59,19 +59,13 @@ The controls remain visible on touch devices, where ordinary hover is unavailabl
 
 ## Tumblr compatibility
 
-Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
+Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface; these styles load after the theme's own, so they can override it. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
 
-These features are included alongside responsive layout and NPF presentation improvements.
-
-## Tumblr compatibility
-
-Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
-
-These features are included alongside responsive layout and NPF presentation improvements.
+Tag pages show the tag name above the posts. Search pages show the number of results and a short message when nothing is found. On individual post pages, legacy posts with a content source show a source line above the notes.
 
 ## Responsive layout and accessibility
 
-The theme retains its configured desktop post width but constrains the layout on viewports narrower than 672px, with 16px side gutters. Legacy photo posts include Tumblr's `{PhotoAlt}` text; image, video, and embedded content are constrained to their containers. The post stream and pagination are grouped in a semantic `<main>` landmark. Keyboard focus outlines and focus-revealed post controls have also been added, and hover-action transitions respect reduced-motion preferences.
+The theme retains its configured desktop post width but constrains the layout on viewports narrower than 672px, with 16px side gutters. Legacy photos and photosets include Tumblr's `{PhotoAlt}` text and their real width and height, which reduces layout shifts while images load. Image, video, and embedded content are constrained to their containers, legacy video embeds keep a 16:9 ratio when scaled down, and long URLs in captions wrap instead of widening the page. The blog title is a heading inside a `<header>`, and the post stream and pagination are grouped in a semantic `<main>` landmark. Keyboard focus outlines and focus-revealed post controls have also been added, and hover-action transitions respect reduced-motion preferences.
 
 These changes should be checked on a real Tumblr blog, particularly at 320px, 375px, 768px, and desktop widths, with Minimal Look on and off. Accessibility is improved but not claimed to be fully audited; Tumblr's native controls and arbitrary embedded post HTML may need separate testing.
 
@@ -83,21 +77,22 @@ This uses CSS `:has()` and recognises Tumblr's common NPF image containers. Unus
 
 ## NPF typography and embedded media
 
-NPF chat and link elements inherit the configured Body Font, text size and colour. Link cards wrap long text without exceeding the post column. Embedded video, audio, iframes and other players are constrained to the available width; native Tumblr poll controls are deliberately left intact, with only their container width constrained. No new JavaScript or external dependencies were added.
+NPF chat and link elements inherit the configured Body Font, text size and colour. Link cards wrap long text without exceeding the post column. Embedded video, audio, iframes and other players are constrained to the available width; native Tumblr poll controls are deliberately left intact, with only their container width constrained.
 
 Check an NPF chat post, a link card with a long title, video and audio embeds, and a poll on desktop and mobile. Some third-party iframes set fixed internal dimensions that CSS outside the frame cannot fully control.
 
 ## JavaScript
 
-Elsewhere uses native browser JavaScript for the lightbox, photoset navigation, and hover-control positioning. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
+Elsewhere uses native browser JavaScript, on index pages only, for the lightbox, photoset navigation and swipe gestures, and hover-control positioning. Avatars and reblog-header icons are excluded from the lightbox. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
 
 ## Compatibility and testing
 
 Tumblr renders legacy and NPF posts differently. Before publishing a new version, test:
 
 - A legacy photograph and an NPF photograph/reblog.
-- A legacy photoset, including lightbox navigation.
+- A legacy photoset, including lightbox navigation and swiping on a touch device.
 - A text-only post and an individual permalink page.
+- A tag page and a search with no results.
 - Both **Minimal Look** modes, on desktop and touch devices.
 - Like and Reblog buttons while logged into Tumblr.
 - The footer credit and its GitHub destination.

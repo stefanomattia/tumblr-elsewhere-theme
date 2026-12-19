@@ -1,94 +1,233 @@
 <!DOCTYPE html>
 <!-- Elsewhere | A minimal photography-focused Tumblr theme. -->
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    {MobileAppHeaders}
-    <meta name="description" content="{MetaDescription}">
-    <title>{block:PostSummary}{PostSummary} | {/block:PostSummary}{block:TagPage}#{Tag} | {/block:TagPage}{block:SearchPage}{SearchQuery} | {/block:SearchPage}{Title}</title>
-    <!-- Theme customization options -->
-    <meta name="color:background" content="#ffffff">
-    <meta name="color:text" content="#4B4B4B">
-    <meta name="color:links" content="#4B4B4B">
-    <meta name="color:hover" content="#DADADA">
-    <meta name="color:Post Metadata" content="#c8c8c8">
-    <meta name="color:bold" content="#4b4b4b">
-    <meta name="color:title background" content="#ffffff">
-    <meta name="image:background" content="" />
-    <meta name="image:header" content="" />
-    <!-- Layout customization -->
-    <meta name="if:Show Index Captions" content="0">
-    <meta name="if:Minimal Look" content="1">
-    <meta name="text:Post Width" content="640">
-    <meta name="text:Text Size" content="13">
-    <meta name="font:Body Font" content="Times New Roman">
-    <meta name="font:Title Font" content="Arial">
-    <!-- Footer lines: the second line is displayed in italics. -->
-    <meta name="text:Footer Text" content="© {Title}. All rights reserved.">
-    <meta name="text:Footer End Quote" content="Somewhere, elsewhere.">
-    <!-- Optional social links. Leave a field blank to hide its link. -->
-    <meta name="text:Twitter Name" content="">
-    <meta name="text:Flickr Name" content="">
-    <meta name="text:Facebook Name" content="">
-    <meta name="text:Website Name" content="">
-    <meta name="text:Website Link" content="">
-    <meta name="text:Youtube Name" content="">
-    <meta name="text:Instagram Name" content="">
-    <link rel="shortcut icon" href="{Favicon}">
-    <link rel="alternate" type="application/rss+xml" href="{RSS}">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {MobileAppHeaders}
+  <meta name="description" content="{MetaDescription}">
+  <title>{block:PostSummary}{PostSummary} | {/block:PostSummary}{block:TagPage}#{Tag} | {/block:TagPage}{block:SearchPage}{SearchQuery} | {/block:SearchPage}{Title}</title>
 
-    {PostTypographyStyles}
+  <!-- Colours and images -->
+  <meta name="color:background" content="#ffffff">
+  <meta name="color:text" content="#4B4B4B">
+  <meta name="color:links" content="#4B4B4B">
+  <meta name="color:hover" content="#DADADA">
+  <meta name="color:Post Metadata" content="#c8c8c8">
+  <meta name="color:bold" content="#4b4b4b">
+  <meta name="color:title background" content="#ffffff">
+  <meta name="image:background" content="">
+  <meta name="image:header" content="">
 
-    <!-- Original presentation styles and NPF compatibility -->
-    <style type="text/css">
+  <!-- Layout and typography -->
+  <meta name="if:Show Index Captions" content="0">
+  <meta name="if:Minimal Look" content="1">
+  <meta name="text:Post Width" content="640">
+  <meta name="text:Text Size" content="13">
+  <meta name="font:Body Font" content="Times New Roman">
+  <meta name="font:Title Font" content="Arial">
+
+  <!-- Footer lines: leave Footer Text blank to show "© {Title}. All rights reserved." -->
+  <meta name="text:Footer Text" content="">
+  <meta name="text:Footer End Quote" content="Somewhere, elsewhere.">
+
+  <!-- Optional social links. Leave a field blank to hide its link. -->
+  <meta name="text:Twitter Name" content="">
+  <meta name="text:Flickr Name" content="">
+  <meta name="text:Facebook Name" content="">
+  <meta name="text:Website Name" content="">
+  <meta name="text:Website Link" content="">
+  <meta name="text:Youtube Name" content="">
+  <meta name="text:Instagram Name" content="">
+
+  <link rel="icon" href="{Favicon}">
+  <link rel="alternate" type="application/rss+xml" href="{RSS}">
+
+  {PostTypographyStyles}
+
+  <style>
+/* ==========================================================================
+   1. Base
+   ========================================================================== */
+
 :root {
     --post-width: {text:Post Width}px;
     --text-size: {text:Text Size}px;
     --photo-gap: 10px;
 }
+
 body {
     font-family: {font:Body Font};
     font-size: var(--text-size);
     color: {color:text};
     letter-spacing: 1px;
-
     background: url({image:background}) {color:background} repeat;
+    cursor: default;
 }
+
+a {
+    text-decoration: none;
+    color: {color:links};
+    transition: color 0.3s ease-in;
+}
+
+a:hover {
+    color: {color:hover};
+}
+
+a img {
+    border: 0;
+}
+
+b,
+strong {
+    text-transform: lowercase;
+    color: {color:bold};
+}
+
+/* ==========================================================================
+   2. Layout: the post column scales down on narrow screens
+   ========================================================================== */
+
 .site-container {
-    width: var(--post-width);
-    margin: 0px auto;
-    padding: 0px;
-    margin-top: 25px;
-    margin-bottom: 5px;
+    width: min(var(--post-width), calc(100% - 32px));
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 25px auto 5px;
+    padding: 0;
     overflow: visible;
 }
 
+.entry {
+    width: var(--post-width);
+    margin: 0;
+    padding: 5px 0;
+}
 
-/* Keep legacy photos and NPF media within the wider post column. */
+.post-content {
+    width: var(--post-width);
+    /* Long URLs in captions wrap instead of widening the page on phones. */
+    overflow-wrap: break-word;
+}
+
+.entry,
+.post-content,
+.footer,
+.quote-source,
+.post-meta,
+.audio-player {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 672px) {
+    .site-container {
+        width: calc(100% - 32px);
+    }
+
+    .entry,
+    .post-content,
+    .footer,
+    .quote-source,
+    .post-meta,
+    .audio-player {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   3. Header: blog title and description
+   ========================================================================== */
+
+/* Shared by the blog title and the footer navigation row. */
+.site-heading {
+    display: block;
+    padding: 5px;
+    font-family: {font:Title Font};
+    color: {color:links};
+    line-height: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    background: {color:title background};
+}
+
+.site-title {
+    margin: 0 0 2em;
+    font-size: var(--text-size);
+    font-weight: normal;
+}
+
+/* Description sits close to the title, with breathing room before posts. */
+.site-title:has(+ .blog-description) {
+    margin-bottom: 0;
+}
+
+/* Keep the site title independent of the generic link colour. */
+.site-title a,
+.site-title a:visited {
+    color: {color:links};
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+
+.blog-description {
+    margin: 4px 0 36px;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.blog-description p {
+    margin: 0;
+}
+
+.blog-description p + p {
+    margin-top: 0.5em;
+}
+
+/* Tag and search page headings, in the metadata style. */
+.page-context {
+    margin: 0 0 2em;
+    font-family: {font:Body Font};
+    font-style: italic;
+    color: {color:Post Metadata};
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. Posts: media, legacy post types and NPF content
+   ========================================================================== */
+
+/* Keep legacy photos and NPF media within the post column. */
 .post-media img,
 .post-content img,
 .post-content figure img {
     max-width: 100%;
     height: auto;
 }
+
 .post-media img {
     display: block;
 }
+
+/* Legacy photos fill the column. */
+.photo-media img {
+    width: 100%;
+}
+
 .post-content .npf_row,
 .post-content .npf_col,
 .post-content figure.tmblr-full {
     max-width: 100%;
 }
-.post-media iframe,
-.post-content iframe,
-.post-content video {
-    max-width: 100%;
-}
-/* Match the 5px top and bottom padding between separate photo posts. */
+
+/* Same gap between photoset images as between separate photo posts. */
 .photoset-image + .photoset-image {
     margin-top: var(--photo-gap);
 }
+
 /* NPF multi-image posts: space vertically stacked rows, not columns. */
 .post-content .npf_row + .npf_row,
 .post-content .npf_row + figure.tmblr-full,
@@ -96,11 +235,12 @@ body {
 .post-content figure.tmblr-full + figure.tmblr-full {
     margin-top: var(--photo-gap) !important;
 }
-/* NPF compatibility. Index-only rules preserve the original permalink view. */
+
+/* NPF on index pages. Permalink pages keep Tumblr's default presentation. */
 {block:IndexPage}
   /* A photo-bearing NPF text post is image-first on index pages.
-     Suppress accompanying text regardless of whether it precedes or follows
-     the images, including paragraphs inside reblog trails. Keep media nodes. */
+     Hide accompanying text wherever it appears, including paragraphs
+     inside reblog trails. Media nodes are kept. */
   {block:IfNotShowIndexCaptions}
   .npf-index:has(.npf_row img, .npf_col img, figure.tmblr-full img, > img)
       p:not(:has(img, picture, video, iframe, audio)),
@@ -114,13 +254,14 @@ body {
   }
   {/block:IfNotShowIndexCaptions}
 
-  /* Remove the indentation around reblogged photographic media without
-     removing the media itself or altering permalink-page reblog trails. */
+  /* Remove the indentation around reblogged photographs, keeping the
+     photographs themselves. */
   .npf-index > blockquote:has(.npf_row, figure.tmblr-full) {
       margin: 0 !important;
       padding: 0 !important;
       border: 0 !important;
   }
+
   /* Match the configured photo column without distorting aspect ratios. */
   .npf-index .npf_row,
   .npf-index .npf_col,
@@ -130,6 +271,7 @@ body {
       margin: 0 !important;
       padding: 0 !important;
   }
+
   .npf-index .npf_row img {
       display: block;
       width: 100% !important;
@@ -138,118 +280,187 @@ body {
   }
 {/block:IndexPage}
 
-
-a {
-    text-decoration: none;
-    color: {color:links};
-}
-a:hover {
-    color: {color:hover};
-    -webkit-transition: 0.3s ease-in;
-}
-a img {
-    border: 0px;
-}
-.entry {
-    margin-bottom: 0px;
-    margin-left: 0px;
-    padding-bottom: 5px;
-    padding-top: 5px;
-    width: var(--post-width);
-}
-
-.footer {
-    font-family: {font:Body Font};
-
-    width: var(--post-width);
-    padding: 5px;
-    text-align: center;
-}
-.quote-source {
-    padding-top: 1px;
-    width: var(--post-width);
-    font-style: italic;
-    text-transform: uppercase;
-
-}
-.post-content {
-    width: var(--post-width);
-}
-
-
-
-.site-heading {
-    font-family: {font:Title Font};
-
-    color: {color:links};
-    line-height: 20px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
-    display: block;
-    background: {color:title background};
-    padding: 5px;
-}
-
 .post-title {
-    color: {color:text};
     font-family: {font:Title Font};
+    color: {color:text};
     line-height: 21px;
     text-align: left;
 }
-.text-style-7 {
-    color: {color:text};
-    font-family: arial black;
-    line-height: 81px;
-    font-weight: bold;
-    letter-spacing: -2px;
+
+.quote-source {
+    width: var(--post-width);
+    padding-top: 1px;
+    font-style: italic;
     text-transform: uppercase;
-    text-align: left;
 }
+
+/* NPF chat and link blocks. */
+.post-content .npf_chat,
+.post-content .npf_link,
+.post-content .npf_link a {
+    font-family: {font:Body Font};
+    font-size: var(--text-size);
+    color: {color:text};
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.post-content .npf_chat {
+    margin: 0 0 1em;
+    white-space: pre-wrap;
+}
+
+.post-content .npf_link {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.post-content .npf_link a {
+    display: block;
+    max-width: 100%;
+    text-decoration: none;
+}
+
+.post-content .npf_link a:hover,
+.post-content .npf_link a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Embedded players fit the column; video ratios are not forced on audio or polls. */
+.post-content :is(iframe, video, audio, embed, object),
+.post-media :is(iframe, video, audio, embed, object) {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.post-content video,
+.post-media video {
+    height: auto;
+}
+
+.post-content audio,
+.post-media audio {
+    width: 100%;
+}
+
+.post-content .npf_video,
+.post-content .npf_audio,
+.post-content .npf_poll,
+.post-content .tmblr-embed,
+.post-content .tmblr-embed-wrap {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Legacy video embeds scale proportionally instead of keeping a fixed height. */
+.video-media {
+    text-align: center;
+}
+
+.video-media iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Legacy audio posts. */
+.audio-player-container {
+    margin-bottom: 1em;
+}
+
+.audio-player {
+    width: var(--post-width);
+    height: 27px;
+    margin-bottom: -10px;
+    background-color: #ffffff;
+}
+
+.audio-player-inner {
+    float: left;
+}
+
 .play-count {
     line-height: 41px;
     text-align: center;
 }
 
-.audio-player {
-    background-color: #ffffff;
-    height: 27px;
-    margin-bottom: -10px;
-    width: var(--post-width);
+.audio-play-count {
+    display: block;
+    margin-bottom: 1em;
 }
 
+.audio-download {
+    text-align: center;
+}
 
+/* Download link on audio posts. */
+.text-style-7 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: bold;
+    color: {color:text};
+    line-height: 81px;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    text-align: left;
+}
 
-/* Post metadata and actions, beneath the post content/caption. */
+/* ==========================================================================
+   5. Post metadata and actions
+   ========================================================================== */
+
+/* Metadata row beneath the post (Minimal Look off). */
 .post-meta {
-    width: var(--post-width);
-    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    width: var(--post-width);
+    box-sizing: border-box;
     margin: 6px 0 20px;
-    color: {color:Post Metadata};
     font-family: inherit;
     font-size: inherit;
     font-style: italic;
+    color: {color:Post Metadata};
     letter-spacing: inherit;
     line-height: 1.4;
 }
-.post-meta-details, .post-meta-actions {
+
+@media (max-width: 480px) {
+    .post-meta {
+        flex-wrap: wrap;
+    }
+}
+
+.post-meta-details,
+.post-meta-actions {
     display: flex;
     align-items: center;
     gap: 9px;
 }
-.post-meta-details a { color: {color:links}; font-style: italic; transition: color 0.3s ease-in; }
-.post-meta-details a:hover, .post-meta-details a:focus-visible { color: {color:hover}; }
-.post-meta-actions .like_button, .post-meta-actions .reblog_button {
+
+.post-meta-details a {
+    font-style: italic;
+    color: {color:links};
+}
+
+.post-meta-details a:hover,
+.post-meta-details a:focus-visible {
+    color: {color:hover};
+}
+
+.post-meta-actions .like_button,
+.post-meta-actions .reblog_button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
-.post-meta-actions iframe, .post-meta-actions svg { display: block; }
-/* Align native Tumblr action widgets on the same horizontal centreline. */
+
+.post-meta-actions iframe,
+.post-meta-actions svg {
+    display: block;
+}
+
+/* Align Tumblr's like and reblog buttons on the same centreline. */
 .post-meta > .post-meta-actions > .post-reblog,
 .post-meta > .post-meta-actions > .post-like {
     display: inline-flex;
@@ -259,6 +470,7 @@ a img {
     height: 20px;
     line-height: 0;
 }
+
 .post-meta > .post-meta-actions .reblog_button,
 .post-meta > .post-meta-actions .like_button {
     width: 20px;
@@ -266,159 +478,110 @@ a img {
     line-height: 0;
 }
 
-@media (max-width: 480px) {
-    .post-meta { flex-wrap: wrap; }
-}
-b, strong {
-    text-transform: lowercase;
-    color: {color:bold};
-}
-
-/* Vertical rhythm: replaces layout-only <br> elements. */
-.site-title {
-    margin-bottom: 2em;
-    font-size: var(--text-size);
-    font-weight: normal;
-}
-/* Description sits close to the title, with breathing room before posts. */
-.site-title:has(+ .blog-description) {
-    margin-bottom: 0;
-}
-.blog-description {
-    text-align: center;
-    font-style: italic;
-    margin: 4px 0 36px;
-    line-height: 1.5;
-}
-.blog-description p {
-    margin: 0;
-}
-.blog-description p + p {
-    margin-top: 0.5em;
-}
-/* Keep the site title independent of the generic link colour. */
-.site-title a,
-.site-title a:visited {
-    color: {color:links};
-    font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-}
-.post-stream-end {
-    height: 3em;
-}
-.pagination {
-    font-family: {font:Body Font};
-    text-align: center;
+/* Fallback position of the Minimal Look actions before the script moves them. */
+.post-hover-source {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin: 6px 0 20px;
 }
 
-/* Centre the pagination table within the existing post column. */
-.pagination table {
-    margin-left: auto;
-    margin-right: auto;
-}
-/* Equal vertical spacing between the three centred footer rows. */
-.footer-navigation {
-    margin-top: 3em;
-    margin-bottom: 0;
-    text-align: center;
-}
-.footer {
-    padding: 0;
-    text-align: center;
-    margin-bottom: 2em;
-}
-.footer p {
-    margin: 1.5em 0 0;
-}
-/* Subtle theme credit below the existing footer text. */
-.footer .theme-credit { font-style: italic; }
-.footer .theme-credit a { color: inherit; text-decoration: none; }
-.footer .theme-credit a:hover, .footer .theme-credit a:focus-visible { color: {color:hover}; }
-/* Audio spacing formerly created by line breaks. */
-.audio-player-container {
-    margin-bottom: 1em;
-}
-.audio-play-count {
-    display: block;
-    margin-bottom: 1em;
-}
-    /* Shared full-screen viewer for NPF images and legacy photosets. */
-.npf-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: none;
+/* Chain-link icon that opens the post page (Minimal Look). */
+.post-meta-actions .post-open {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.88);
-    cursor: zoom-out;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    color: #bcbcbc;
+    text-decoration: none;
 }
-.npf-lightbox.is-open { display: flex; }
-.npf-lightbox img {
+
+.post-meta-actions .post-chain-link svg {
     display: block;
-    max-width: 94vw;
-    max-height: 94vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
 }
-/* Legacy photoset gallery: adjacent images peek into the viewport. */
-.npf-lightbox.is-gallery > img:first-child {
-    max-width: min(76vw, 1100px);
-    max-height: 88vh;
+
+.post-meta-actions .post-open:hover,
+.post-meta-actions .post-open:focus-visible {
+    color: #888;
 }
-.npf-lightbox .gallery-peek {
-    display: none;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    height: auto;
-    max-height: 65vh;
-    width: 22vw;
-    object-fit: cover;
-    opacity: 0.48;
-    cursor: pointer;
-    border: 0;
-}
-.npf-lightbox.is-gallery .gallery-peek { display: block; }
-.npf-lightbox .gallery-peek-prev { left: -17vw; object-position: right center; }
-.npf-lightbox .gallery-peek-next { right: -17vw; object-position: left center; }
-.npf-lightbox .gallery-peek[hidden] { display: none !important; }
-/* The adjacent images act as navigation; retain accessible keyboard controls. */
-.npf-lightbox.is-gallery .lightbox-arrow { opacity: 0; }
-.npf-lightbox.is-gallery .lightbox-arrow:focus-visible { opacity: 1; }
-@media (max-width: 600px) {
-    .npf-lightbox.is-gallery > img:first-child { max-width: 84vw; }
-    .npf-lightbox .gallery-peek { width: 30vw; }
-    .npf-lightbox .gallery-peek-prev { left: -26vw; }
-    .npf-lightbox .gallery-peek-next { right: -26vw; }
-}
-.npf-index img,
-.entry .post-media img:not(a img) { cursor: pointer; }
 
-
-/* Keep fallback controls below non-photo posts, with metadata independently optional. */
-.post-hover-source { display:flex; justify-content:flex-end; gap:9px; margin:6px 0 20px; }
-
-
-/* Slanted chain-link permalink icon. */
-.post-meta-actions .post-open { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; line-height:1; color:#bcbcbc; text-decoration:none; }
-.post-meta-actions .post-chain-link svg { display:block; transform:rotate(0deg); }
-.post-meta-actions .post-open:hover, .post-meta-actions .post-open:focus-visible { color:#888; }
-
-/* Hover controls over the first photograph of each index post. */
+/* Hover box over the first photograph of each index post (Minimal Look). */
 {block:IndexPage}
-.entry { position: relative; }
-.photo-hover-actions { position: absolute; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 11px; background: rgba(20,20,20,.42); border-radius: 3px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s ease; }
-.entry:has(img.photo-hover-target:hover) .photo-hover-actions, .photo-hover-actions:hover, .photo-hover-actions:focus-within, .entry:hover .text-hover-actions { opacity: 1; visibility: visible; pointer-events: auto; }
-.photo-hover-actions .like_button, .photo-hover-actions .reblog_button { display: inline-flex; align-items: center; justify-content: center; }
-.photo-hover-actions iframe, .photo-hover-actions svg { display: block; }
-@media (hover: none) { .photo-hover-actions { opacity: 1; visibility: visible; pointer-events: auto; } }
+.entry {
+    position: relative;
+}
+
+.photo-hover-actions {
+    position: absolute;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 11px;
+    background: rgba(20, 20, 20, 0.42);
+    border-radius: 3px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.entry:has(img.photo-hover-target:hover) .photo-hover-actions,
+.entry:focus-within .photo-hover-actions,
+.entry:hover .text-hover-actions,
+.photo-hover-actions:hover,
+.photo-hover-actions:focus-within {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.photo-hover-actions .like_button,
+.photo-hover-actions .reblog_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-hover-actions iframe,
+.photo-hover-actions svg {
+    display: block;
+}
+
+/* Touch screens have no hover, so the box is always visible. */
+@media (hover: none) {
+    .photo-hover-actions {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-hover-actions {
+        transition: none;
+    }
+}
 {/block:IndexPage}
 
-/* Permalink page notes */
+/* ==========================================================================
+   6. Permalink page: source line and notes
+   ========================================================================== */
+
 {block:PermalinkPage}
+.post-source {
+    margin: 0.5em 0 1em;
+    font-family: {font:Body Font};
+    font-style: italic;
+    color: {color:Post Metadata};
+    text-align: left;
+}
+
+.post-source a {
+    color: inherit;
+}
 
 ol.notes {
     margin: 30px 0 40px;
@@ -439,46 +602,217 @@ ol.notes li.note blockquote {
     margin: 12px 0 16px 40px;
     line-height: 1.5;
 }
-
 {/block:PermalinkPage}
 
-</style>
-    <style type="text/css">
-body {cursor:default;}
-    </style>
-    <style type="text/css">
-/* Stage 2: responsive containment without changing desktop widths. */
-.site-container,
-.entry,
-.post-content,
-.footer,
-.quote-source {
+/* ==========================================================================
+   7. Pagination and footer
+   ========================================================================== */
+
+.post-stream-end {
+    height: 3em;
+}
+
+.pagination {
+    font-family: {font:Body Font};
+    text-align: center;
+}
+
+/* 85% wide row split 40 / 20 / 40. */
+.pagination-row {
+    display: flex;
+    align-items: baseline;
+    width: 85%;
     max-width: 100%;
-    box-sizing: border-box;
+    margin: 0 auto;
 }
-.site-container {
-    width: min(var(--post-width), calc(100% - 32px));
+
+.pagination-prev {
+    flex: 0 0 40%;
+    text-align: left;
 }
-@media (max-width: 672px) {
-    .site-container {
-        width: calc(100% - 32px);
-    }
-    .entry,
-    .post-content,
-    .footer,
-    .quote-source {
-        width: 100%;
-    }
-    .post-media img,
-    .post-content img,
-    .post-media iframe,
-    .post-content iframe,
-    .post-content video {
-        max-width: 100%;
-    }
-    .pagination table { max-width: 100%; }
+
+.pagination-current {
+    flex: 0 0 20%;
+    text-align: center;
 }
-/* Make keyboard navigation and the hover actions discoverable. */
+
+.pagination-next {
+    flex: 0 0 40%;
+    text-align: right;
+}
+
+/* Equal vertical spacing between the three centred footer rows. */
+.footer-navigation {
+    margin-top: 3em;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.footer {
+    width: var(--post-width);
+    margin-bottom: 2em;
+    padding: 0;
+    font-family: {font:Body Font};
+    text-align: center;
+}
+
+.footer p {
+    margin: 1.5em 0 0;
+}
+
+.footer .theme-credit {
+    font-style: italic;
+}
+
+.footer .theme-credit a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer .theme-credit a:hover,
+.footer .theme-credit a:focus-visible {
+    color: {color:hover};
+}
+
+/* ==========================================================================
+   8. Lightbox (index pages)
+   ========================================================================== */
+
+{block:IndexPage}
+.npf-index img:not(.avatar):not(:is(.reblog-header, .reblogged-from, .npf_avatar) img),
+.entry .post-media img:not(a img) {
+    cursor: pointer;
+}
+
+.npf-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.88);
+    cursor: zoom-out;
+    overscroll-behavior: contain;
+}
+
+.npf-lightbox.is-open {
+    display: flex;
+}
+
+.npf-lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 94vw;
+    max-height: 94vh;
+    object-fit: contain;
+}
+
+/* Photoset gallery: the previous and next images peek in from the sides. */
+.npf-lightbox.is-gallery > img:first-child {
+    max-width: min(76vw, 1100px);
+    max-height: 88vh;
+}
+
+/* Mobile browsers: fit the visible area, not the area behind the toolbars. */
+@supports (height: 100dvh) {
+    .npf-lightbox img {
+        max-height: 94dvh;
+    }
+
+    .npf-lightbox.is-gallery > img:first-child {
+        max-height: 88dvh;
+    }
+}
+
+.npf-lightbox .gallery-peek {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22vw;
+    height: auto;
+    max-height: 65vh;
+    object-fit: cover;
+    opacity: 0.48;
+    border: 0;
+    cursor: pointer;
+}
+
+.npf-lightbox.is-gallery .gallery-peek {
+    display: block;
+}
+
+.npf-lightbox .gallery-peek-prev {
+    left: -17vw;
+    object-position: right center;
+}
+
+.npf-lightbox .gallery-peek-next {
+    right: -17vw;
+    object-position: left center;
+}
+
+.npf-lightbox .gallery-peek[hidden] {
+    display: none !important;
+}
+
+/* Previous/next buttons: invisible over the peeking images, shown only
+   when reached with the keyboard. */
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    transform: translateY(-50%);
+    padding: 0 16px;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font-size: 48px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-prev {
+    left: 0;
+}
+
+.lightbox-next {
+    right: 0;
+}
+
+.npf-lightbox.is-gallery .lightbox-arrow {
+    opacity: 0;
+}
+
+.npf-lightbox.is-gallery .lightbox-arrow:focus-visible {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .npf-lightbox.is-gallery > img:first-child {
+        max-width: 84vw;
+    }
+
+    .npf-lightbox .gallery-peek {
+        width: 30vw;
+    }
+
+    .npf-lightbox .gallery-peek-prev {
+        left: -26vw;
+    }
+
+    .npf-lightbox .gallery-peek-next {
+        right: -26vw;
+    }
+}
+{/block:IndexPage}
+
+/* ==========================================================================
+   9. Keyboard focus
+   ========================================================================== */
+
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
@@ -486,124 +820,67 @@ img[tabindex="0"]:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
 }
-.entry:focus-within .photo-hover-actions {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-    .photo-hover-actions { transition: none; }
-}
-    </style>
-    <style type="text/css">
-/* Stage 3B: only NPF-specific text and embedded content. */
-.post-content .npf_chat,
-.post-content .npf_link,
-.post-content .npf_link a {
-    font-family: {font:Body Font};
-    font-size: var(--text-size);
-    color: {color:text};
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-.post-content .npf_chat {
-    white-space: pre-wrap;
-    margin: 0 0 1em;
-}
-.post-content .npf_link {
-    max-width: 100%;
-    box-sizing: border-box;
-}
-.post-content .npf_link a {
-    display: block;
-    max-width: 100%;
-    text-decoration: none;
-}
-.post-content .npf_link a:hover,
-.post-content .npf_link a:focus-visible {
-    text-decoration: underline;
-}
-/* Constrain embedded players, without forcing video ratios on audio/polls. */
-.post-content :is(iframe, video, audio, embed, object),
-.post-media :is(iframe, video, audio, embed, object) {
-    max-width: 100%;
-    box-sizing: border-box;
-}
-.post-content video,
-.post-media video {
-    height: auto;
-}
-.post-content audio,
-.post-media audio {
-    width: 100%;
-}
-.post-content .npf_video,
-.post-content .npf_audio,
-.post-content .npf_poll,
-.post-content .tmblr-embed,
-.post-content .tmblr-embed-wrap {
-    max-width: 100%;
-    box-sizing: border-box;
-}
-    </style>
-    <style type="text/css">
-      {CustomCSS}
-    </style>
-  </head>
-  <body>
-    <div class="site-container">
-      <span class="site-heading site-title"><a href="/">{title}</a></span>
+  </style>
+
+  <!-- Custom CSS from the Tumblr customisation panel: kept last so it can override the theme. -->
+  <style>
+    {CustomCSS}
+  </style>
+</head>
+<body>
+  <div class="site-container">
+
+    <header class="site-header">
+      <h1 class="site-heading site-title"><a href="/">{Title}</a></h1>
       {block:Description}
         <div class="blog-description">{Description}</div>
       {/block:Description}
+    </header>
 
+    <main id="main-content">
 
-      <main id="main-content">
-    <!-- Post stream -->
-      <!-- Post templates: legacy Tumblr post types and NPF text posts -->
+      {block:TagPage}
+        <p class="page-context">#{Tag}</p>
+      {/block:TagPage}
+
+      {block:SearchPage}
+        <p class="page-context">{SearchResultCount} results for “{SearchQuery}”</p>
+        {block:NoSearchResults}
+          <p class="page-context">Nothing found here. Try another search.</p>
+        {/block:NoSearchResults}
+      {/block:SearchPage}
+
+      <!-- Post stream: legacy Tumblr post types and NPF text posts -->
       {block:Posts}
 
-        <!-- NPF images and reblogs are rendered by Tumblr through {Body}. -->
+        <!-- Text posts. NPF images and reblogs are rendered by Tumblr through {Body}. -->
         {block:Text}
-
           <div class="entry">
-
             {block:Title}
               <div class="post-media"><span class="post-title">{Title}</span></div>
             {/block:Title}
-
             {block:IndexPage}
               <div class="post-content npf-index">{Body}</div>
             {/block:IndexPage}
-
             {block:PermalinkPage}
               <div class="post-content">{Body}</div>
             {/block:PermalinkPage}
-
           </div>
-
         {/block:Text}
 
         <!-- Legacy photo posts -->
         {block:Photo}
           <div class="entry">
+            <div class="post-media photo-media">
+              {LinkOpenTag}<img src="{PhotoURL-1280}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" alt="{PhotoAlt}">{LinkCloseTag}
+            </div>
             {block:IndexPage}
-              <div class="post-media">
-                {LinkOpenTag}<img src="{PhotoURL-1280}" width="700" alt="{PhotoAlt}" />{LinkCloseTag}
-              </div>
               {block:IfShowIndexCaptions}
                 {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
               {/block:IfShowIndexCaptions}
             {/block:IndexPage}
             {block:PermalinkPage}
-              <div class="post-media">
-                {LinkOpenTag}<img src="{PhotoURL-1280}" width="700" alt="{PhotoAlt}" />{LinkCloseTag}
-              </div>
-              {block:Caption}
-                <div class="caption">
-                  <div class="post-content">{Caption}</div>
-                </div>
-              {/block:Caption}
+              {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
             {/block:PermalinkPage}
           </div>
         {/block:Photo}
@@ -613,7 +890,7 @@ img[tabindex="0"]:focus-visible {
           <div class="entry">
             <div class="post-media photoset-media">
               {block:Photos}
-                <div class="photoset-image"><img src="{PhotoURL-HighRes}" alt="{PhotoAlt}" /></div>
+                <div class="photoset-image"><img src="{PhotoURL-HighRes}" width="{PhotoWidth-HighRes}" height="{PhotoHeight-HighRes}" alt="{PhotoAlt}"></div>
               {/block:Photos}
             </div>
             {block:Caption}
@@ -623,6 +900,7 @@ img[tabindex="0"]:focus-visible {
           </div>
         {/block:Photoset}
 
+        <!-- Legacy quote posts -->
         {block:Quote}
           <div class="entry">
             <div class="quote">
@@ -632,118 +910,126 @@ img[tabindex="0"]:focus-visible {
           </div>
         {/block:Quote}
 
+        <!-- Legacy link posts -->
         {block:Link}
           <div class="entry">
-            <div class="post-media"><a href="{URL}"><span class="h4">→ {Name}</span></a></div>
+            <div class="post-media"><a href="{URL}">→ {Name}</a></div>
             {block:Description}<div class="post-content">{Description}</div>{/block:Description}
           </div>
         {/block:Link}
 
+        <!-- Legacy chat posts -->
         {block:Chat}
           <div class="entry">
             <div class="post-media">{block:Title}<b>{Title}</b>{/block:Title}</div>
-            {block:Lines}<div class="post-content">{block:Label}<div class="chat-line"><b>{Label}</b> {Line}</div></div>{/block:Label}
-
+            {block:Lines}
+              <div class="post-content"><div class="chat-line">{block:Label}<b>{Label}</b> {/block:Label}{Line}</div></div>
             {/block:Lines}
           </div>
         {/block:Chat}
 
+        <!-- Legacy audio posts -->
         {block:Audio}
           <div class="entry">
-            <div class="post-media audio-player-container"><div class="audio-player"><div style="float:left">
-                {AudioPlayergrey}</div></div></div>
-            {block:IndexPage}{block:IfShowIndexCaptions}
-              {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
-            {/block:IfShowIndexCaptions}{/block:IndexPage}
+            <div class="post-media audio-player-container">
+              <div class="audio-player"><div class="audio-player-inner">{AudioPlayerGrey}</div></div>
+            </div>
+            {block:IndexPage}
+              {block:IfShowIndexCaptions}
+                {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
+              {/block:IfShowIndexCaptions}
+            {/block:IndexPage}
             {block:PermalinkPage}
               {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
             {/block:PermalinkPage}
-            <span class="play-count audio-play-count">this has been played <b>{PlayCount}</b> times </span> {block:ExternalAudio} <center><span
-
-                class="text-style-7"><a href="{ExternalAudioURL}">Download </a> </span></center>{/block:ExternalAudio}
-        </div>
-      {/block:Audio}
-
-      {block:Answer}
-        <div class="entry">
-          <div class="post-media"><span class="h4"><b>“{Question}”</b> - {Asker}</span> <br>
-          {Answer} </div></div>
-      {/block:Answer}
-      {block:Video}
-        <div class="entry">
-          <div class="post-media"><center>{Video-700}</center></div>
-          {block:IndexPage}{block:IfShowIndexCaptions}
-            {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
-          {/block:IfShowIndexCaptions}{/block:IndexPage}
-          {block:PermalinkPage}
-            {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
-          {/block:PermalinkPage}
-        </div>
-      {/block:Video}
-
-      {block:IndexPage}
-        {block:IfMinimalLook}
-          <div class="post-hover-source post-meta-actions">
-            <a class="post-open post-chain-link" href="{Permalink}" title="Open post" aria-label="Open post"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
-            <span class="post-reblog">{ReblogButton color="grey" size="16"}</span>
-            <span class="post-like">{LikeButton color="grey" size="16"}</span>
+            <span class="play-count audio-play-count">this has been played <b>{PlayCount}</b> times</span>
+            {block:ExternalAudio}
+              <div class="audio-download"><span class="text-style-7"><a href="{ExternalAudioURL}">Download</a></span></div>
+            {/block:ExternalAudio}
           </div>
-        {/block:IfMinimalLook}
-        {block:IfNotMinimalLook}
-          <div class="post-meta">
-            <div class="post-meta-details">
-              <a href="{Permalink}" title="{Month} {DayOfMonth}, {Year}">{TimeAgo}</a>
-              <a href="{Permalink}#notes">notes ({NoteCount})</a>
+        {/block:Audio}
+
+        <!-- Legacy answer posts -->
+        {block:Answer}
+          <div class="entry">
+            <div class="post-media">
+              <b>“{Question}”</b> - {Asker}<br>
+              {Answer}
             </div>
-            <div class="post-meta-actions">
+          </div>
+        {/block:Answer}
+
+        <!-- Legacy video posts -->
+        {block:Video}
+          <div class="entry">
+            <div class="post-media video-media">{Video-700}</div>
+            {block:IndexPage}
+              {block:IfShowIndexCaptions}
+                {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
+              {/block:IfShowIndexCaptions}
+            {/block:IndexPage}
+            {block:PermalinkPage}
+              {block:Caption}<div class="post-content">{Caption}</div>{/block:Caption}
+            {/block:PermalinkPage}
+          </div>
+        {/block:Video}
+
+        <!-- Post actions and metadata (index pages) -->
+        {block:IndexPage}
+          {block:IfMinimalLook}
+            <div class="post-hover-source post-meta-actions">
+              <a class="post-open post-chain-link" href="{Permalink}" title="Open post" aria-label="Open post"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
               <span class="post-reblog">{ReblogButton color="grey" size="16"}</span>
               <span class="post-like">{LikeButton color="grey" size="16"}</span>
             </div>
+          {/block:IfMinimalLook}
+          {block:IfNotMinimalLook}
+            <div class="post-meta">
+              <div class="post-meta-details">
+                <a href="{Permalink}" title="{Month} {DayOfMonth}, {Year}">{TimeAgo}</a>
+                <a href="{Permalink}#notes">notes ({NoteCount})</a>
+              </div>
+              <div class="post-meta-actions">
+                <span class="post-reblog">{ReblogButton color="grey" size="16"}</span>
+                <span class="post-like">{LikeButton color="grey" size="16"}</span>
+              </div>
+            </div>
+          {/block:IfNotMinimalLook}
+        {/block:IndexPage}
+
+        <!-- Source line and notes (post page) -->
+        {block:PermalinkPage}
+          {block:ContentSource}
+            <p class="post-source">source: <a href="{SourceURL}">{SourceTitle}</a></p>
+          {/block:ContentSource}
+        {/block:PermalinkPage}
+
+        {block:PostNotes}
+          {PostNotes}
+        {/block:PostNotes}
+
+      {/block:Posts}
+      <!-- End post stream -->
+
+
+      <div class="post-stream-end" aria-hidden="true"></div>
+
+      <!-- Page navigation (index pages) -->
+      {block:IndexPage}
+        {block:Pagination}
+          <div class="pagination">
+            <nav class="pagination-row" aria-label="Pages">
+              <span class="post-media pagination-prev">{block:PreviousPage}<a href="{PreviousPage}">← · previous</a>{/block:PreviousPage}</span>
+              <span class="post-media pagination-current">{CurrentPage} / {TotalPages}</span>
+              <span class="post-media pagination-next">{block:NextPage}<a href="{NextPage}">next · →</a>{/block:NextPage}</span>
+            </nav>
           </div>
-        {/block:IfNotMinimalLook}
+        {/block:Pagination}
       {/block:IndexPage}
 
-      {block:PostNotes}
-        {PostNotes}
-      {/block:PostNotes}
-
-    {/block:Posts}
-    <!-- End post stream -->
-    <div class="post-stream-end" aria-hidden="true"></div>
-    <!-- Pagination: original layout preserved -->
-    {block:IndexPage}
-    {block:Pagination}
-      <div class="pagination">
-        <table width="85%">
-          <tr>
-            <td align="left" width="40%">
-              <span class="post-media">
-                {block:PreviousPage}
-                  <a href="{PreviousPage}">← · previous</a>
-                {/block:PreviousPage}
-              </span>
-            </td>
-
-            <td align="center" width="20%">
-              <span class="post-media">
-                {CurrentPage} / {TotalPages}
-              </span>
-            </td>
-
-            <td align="right" width="40%">
-              <span class="post-media">
-                {block:NextPage}
-                  <a href="{NextPage}">next · →</a>
-                {/block:NextPage}
-              </span>
-            </td>
-          </tr>
-        </table>
-      </div>
-    {/block:Pagination}
-    {/block:IndexPage}
-    <!-- end navigation section -->
     </main>
+
+    <!-- Footer: navigation, footer text, end quote and theme credit -->
     <span class="site-heading footer-navigation">
       <a href="/">home</a>{block:AskEnabled} · <a href="/ask">ask</a>{/block:AskEnabled} · <a href="/archive">archive</a>
       {block:HasPages}
@@ -758,176 +1044,217 @@ img[tabindex="0"]:focus-visible {
     </span>
 
     <div class="footer">
-      <p>{text:Footer Text}</p>
+      <p>{block:IfFooterText}{text:Footer Text}{/block:IfFooterText}{block:IfNotFooterText}© {Title}. All rights reserved.{/block:IfNotFooterText}</p>
       <p><i>{text:Footer End Quote}</i></p>
       <p class="theme-credit"><a href="https://github.com/stefanomattia/tumblr-elsewhere-theme" target="_blank" rel="noopener noreferrer">Elsewhere theme</a></p>
     </div>
 
-
   </div><!-- /.site-container -->
-  <!-- Index-only NPF lightbox. Existing legacy photo links are untouched. -->
+
+  <!-- Index pages only: photo hover actions and lightbox -->
   {block:IndexPage}
   <script>
+/* Avatars and reblog-header icons are not photographs. */
+function isPhoto(img) {
+    return !img.classList.contains('avatar') &&
+        !img.closest('.reblog-header, .reblogged-from, .npf_avatar');
+}
 
-/* Move native actions over the first photo of each index post. */
-document.addEventListener('DOMContentLoaded',function(){
- var positions=[];
- document.querySelectorAll('.post-hover-source').forEach(function(source){
-  var entry=source.previousElementSibling;
-  if(!entry||!entry.classList.contains('entry'))return;
-  var img=entry.querySelector('.post-media img, .npf-index img');
-  var actions=source;
-  if(!actions)return;
-  var overlay=document.createElement('div');
-  overlay.className='photo-hover-actions post-meta-actions'+(img?'':' text-hover-actions');
-  overlay.setAttribute('aria-label','Post actions');
-  while(actions.firstChild)overlay.appendChild(actions.firstChild);
-  actions.remove();if(img)img.classList.add('photo-hover-target');entry.appendChild(overlay);
-  function position(){
-   var r=(img||entry).getBoundingClientRect(),e=entry.getBoundingClientRect();
-   if(!r.width)return;
-   overlay.style.top=Math.max(0,r.top-e.top)+'px';
-   overlay.style.left=Math.max(0,r.right-e.left-overlay.offsetWidth)+'px';
-  }
-  positions.push(position);if(img)img.addEventListener('load',position);position();
- });
- window.addEventListener('resize',function(){positions.forEach(function(f){f();});});
+/* Minimal Look: move the action icons into a box over the top-right corner
+   of the first photograph of each post (or of the post itself if it has none). */
+function setUpHoverActions() {
+    var positions = [];
+
+    document.querySelectorAll('.post-hover-source').forEach(function (source) {
+        var entry = source.previousElementSibling;
+        if (!entry || !entry.classList.contains('entry')) return;
+
+        var img = Array.from(entry.querySelectorAll('.post-media img, .npf-index img')).find(isPhoto) || null;
+        var box = document.createElement('div');
+        box.className = 'photo-hover-actions post-meta-actions' + (img ? '' : ' text-hover-actions');
+        box.setAttribute('aria-label', 'Post actions');
+        while (source.firstChild) box.appendChild(source.firstChild);
+        source.remove();
+        if (img) img.classList.add('photo-hover-target');
+        entry.appendChild(box);
+
+        function position() {
+            var target = (img || entry).getBoundingClientRect();
+            var frame = entry.getBoundingClientRect();
+            if (!target.width) return;
+            box.style.top = Math.max(0, target.top - frame.top) + 'px';
+            box.style.left = Math.max(0, target.right - frame.left - box.offsetWidth) + 'px';
+        }
+
+        positions.push(position);
+        if (img) img.addEventListener('load', position);
+        position();
+    });
+
+    window.addEventListener('resize', function () {
+        positions.forEach(function (position) { position(); });
+    });
+}
+
+/* Full-screen viewer for photographs. Legacy photosets open as a gallery;
+   photos linked to other pages keep their link. */
+function setUpLightbox() {
+    var overlay = document.createElement('div');
+    overlay.className = 'npf-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-label', 'Enlarged photograph');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('tabindex', '-1');
+    var enlarged = document.createElement('img');
+    enlarged.alt = '';
+    overlay.appendChild(enlarged);
+    document.body.appendChild(overlay);
+
+    // A gallery is restricted to the images in one legacy photoset.
+    // Other images retain the existing single-image lightbox behaviour.
+    var gallery = [];
+    var currentIndex = 0;
+    var previousFocus = null;
+    var previous = document.createElement('button');
+    var next = document.createElement('button');
+    previous.type = next.type = 'button';
+    previous.className = 'lightbox-arrow lightbox-prev';
+    next.className = 'lightbox-arrow lightbox-next';
+    previous.textContent = '‹';
+    next.textContent = '›';
+    previous.setAttribute('aria-label', 'Previous photograph');
+    next.setAttribute('aria-label', 'Next photograph');
+    overlay.appendChild(previous);
+    overlay.appendChild(next);
+    var peekPrev = document.createElement('img');
+    var peekNext = document.createElement('img');
+    peekPrev.className = 'gallery-peek gallery-peek-prev';
+    peekNext.className = 'gallery-peek gallery-peek-next';
+    peekPrev.alt = 'Previous photograph';
+    peekNext.alt = 'Next photograph';
+    overlay.appendChild(peekPrev);
+    overlay.appendChild(peekNext);
+    peekPrev.addEventListener('click', function (event) {
+        event.stopPropagation(); showImage(currentIndex - 1);
+    });
+    peekNext.addEventListener('click', function (event) {
+        event.stopPropagation(); showImage(currentIndex + 1);
+    });
+
+    function imageSource(img) {
+        var link = img.closest('a');
+        var fullSize = img.getAttribute('data-orig-src') || img.getAttribute('data-original') ||
+            (link && link.getAttribute('data-big-photo')) || '';
+        if (!fullSize && img.srcset) {
+            var sources = img.srcset.split(',').map(function (item) {
+                var parts = item.trim().split(/\s+/);
+                return { url: parts[0], width: parseInt(parts[1], 10) || 0 };
+            }).sort(function (a, b) { return b.width - a.width; });
+            if (sources.length) fullSize = sources[0].url;
+        }
+        return fullSize || img.currentSrc || img.src;
+    }
+    function showImage(index) {
+        if (!gallery.length) return;
+        currentIndex = (index + gallery.length) % gallery.length;
+        var img = gallery[currentIndex];
+        enlarged.src = imageSource(img);
+        enlarged.alt = img.alt || '';
+        var multiple = gallery.length > 1;
+        previous.hidden = next.hidden = !multiple;
+        overlay.classList.toggle('is-gallery', multiple);
+        peekPrev.hidden = peekNext.hidden = !multiple;
+        if (multiple) {
+            peekPrev.src = imageSource(gallery[(currentIndex - 1 + gallery.length) % gallery.length]);
+            peekNext.src = imageSource(gallery[(currentIndex + 1) % gallery.length]);
+        } else {
+            peekPrev.removeAttribute('src');
+            peekNext.removeAttribute('src');
+        }
+    }
+    function closeLightbox() {
+        if (!overlay.classList.contains('is-open')) return;
+        overlay.classList.remove('is-open', 'is-gallery');
+        overlay.setAttribute('aria-hidden', 'true');
+        enlarged.removeAttribute('src');
+        document.body.style.overflow = '';
+        gallery = [];
+        if (previousFocus && previousFocus.focus) previousFocus.focus();
+    }
+    // Swipe left/right to move through a gallery on touch screens.
+    var touchX = 0, touchY = 0, swiped = false;
+    overlay.addEventListener('touchstart', function (event) {
+        if (event.touches.length !== 1) return;
+        touchX = event.touches[0].clientX;
+        touchY = event.touches[0].clientY;
+        swiped = false;
+    }, { passive: true });
+    overlay.addEventListener('touchend', function (event) {
+        if (gallery.length < 2 || !event.changedTouches.length) return;
+        var dx = event.changedTouches[0].clientX - touchX;
+        var dy = event.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            swiped = true;
+            showImage(currentIndex + (dx < 0 ? 1 : -1));
+        }
+    });
+    overlay.addEventListener('click', function (event) {
+        if (swiped) { swiped = false; return; }
+        if (event.target === overlay || event.target === enlarged) closeLightbox();
+    });
+    enlarged.addEventListener('error', closeLightbox);
+    previous.addEventListener('click', function (event) {
+        event.stopPropagation(); showImage(currentIndex - 1);
+    });
+    next.addEventListener('click', function (event) {
+        event.stopPropagation(); showImage(currentIndex + 1);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (!overlay.classList.contains('is-open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        else if (gallery.length > 1 && event.key === 'ArrowRight') {
+            event.preventDefault(); showImage(currentIndex + 1);
+        } else if (gallery.length > 1 && event.key === 'ArrowLeft') {
+            event.preventDefault(); showImage(currentIndex - 1);
+        }
+    });
+
+    document.querySelectorAll('.npf-index img, .entry .post-media img').forEach(function (img) {
+        if (!isPhoto(img)) return;
+        var parentLink = img.closest('a');
+        if (parentLink) {
+            var href = parentLink.getAttribute('href') || '';
+            if (!/(\.(?:jpe?g|png|gif|webp|avif)(?:[?#]|$)|\/image\/|\/media\/|media\.tumblr\.com)/i.test(href)) return;
+        }
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Enlarge photograph');
+        function openLightbox(event) {
+            if (event) { event.preventDefault(); event.stopPropagation(); }
+            var photoset = img.closest('.photoset-media');
+            gallery = photoset ? Array.from(photoset.querySelectorAll('.photoset-image img')) : [img];
+            currentIndex = Math.max(0, gallery.indexOf(img));
+            if (!imageSource(img)) return;
+            previousFocus = img;
+            showImage(currentIndex);
+            overlay.classList.add('is-open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            if (gallery.length > 1) overlay.focus();
+        }
+        img.addEventListener('click', openLightbox);
+        img.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') openLightbox(event);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    setUpHoverActions();
+    setUpLightbox();
 });
-
-  document.addEventListener('DOMContentLoaded', function () {
-      var overlay = document.createElement('div');
-      overlay.className = 'npf-lightbox';
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-label', 'Enlarged photograph');
-      overlay.setAttribute('aria-modal', 'true');
-      overlay.setAttribute('aria-hidden', 'true');
-      overlay.setAttribute('tabindex', '-1');
-      var enlarged = document.createElement('img');
-      enlarged.alt = '';
-      overlay.appendChild(enlarged);
-      document.body.appendChild(overlay);
-
-      // A gallery is restricted to the images in one legacy photoset.
-      // Other images retain the existing single-image lightbox behaviour.
-      var gallery = [];
-      var currentIndex = 0;
-      var previousFocus = null;
-      var previous = document.createElement('button');
-      var next = document.createElement('button');
-      previous.type = next.type = 'button';
-      previous.className = 'lightbox-arrow lightbox-prev';
-      next.className = 'lightbox-arrow lightbox-next';
-      previous.textContent = '‹';
-      next.textContent = '›';
-      previous.setAttribute('aria-label', 'Previous photograph');
-      next.setAttribute('aria-label', 'Next photograph');
-      overlay.appendChild(previous);
-      overlay.appendChild(next);
-      var peekPrev = document.createElement('img');
-      var peekNext = document.createElement('img');
-      peekPrev.className = 'gallery-peek gallery-peek-prev';
-      peekNext.className = 'gallery-peek gallery-peek-next';
-      peekPrev.alt = 'Previous photograph';
-      peekNext.alt = 'Next photograph';
-      overlay.appendChild(peekPrev);
-      overlay.appendChild(peekNext);
-      peekPrev.addEventListener('click', function (event) {
-          event.stopPropagation(); showImage(currentIndex - 1);
-      });
-      peekNext.addEventListener('click', function (event) {
-          event.stopPropagation(); showImage(currentIndex + 1);
-      });
-
-      function imageSource(img) {
-          var link = img.closest('a');
-          var fullSize = img.getAttribute('data-orig-src') || img.getAttribute('data-original') ||
-              (link && link.getAttribute('data-big-photo')) || '';
-          if (!fullSize && img.srcset) {
-              var sources = img.srcset.split(',').map(function (item) {
-                  var parts = item.trim().split(/\s+/);
-                  return { url: parts[0], width: parseInt(parts[1], 10) || 0 };
-              }).sort(function (a, b) { return b.width - a.width; });
-              if (sources.length) fullSize = sources[0].url;
-          }
-          return fullSize || img.currentSrc || img.src;
-      }
-      function showImage(index) {
-          if (!gallery.length) return;
-          currentIndex = (index + gallery.length) % gallery.length;
-          var img = gallery[currentIndex];
-          enlarged.src = imageSource(img);
-          enlarged.alt = img.alt || '';
-          var multiple = gallery.length > 1;
-          previous.hidden = next.hidden = !multiple;
-          overlay.classList.toggle('is-gallery', multiple);
-          peekPrev.hidden = peekNext.hidden = !multiple;
-          if (multiple) {
-              peekPrev.src = imageSource(gallery[(currentIndex - 1 + gallery.length) % gallery.length]);
-              peekNext.src = imageSource(gallery[(currentIndex + 1) % gallery.length]);
-          } else {
-              peekPrev.removeAttribute('src');
-              peekNext.removeAttribute('src');
-          }
-      }
-      function closeLightbox() {
-          if (!overlay.classList.contains('is-open')) return;
-          overlay.classList.remove('is-open', 'is-gallery');
-          overlay.setAttribute('aria-hidden', 'true');
-          enlarged.removeAttribute('src');
-          document.body.style.overflow = '';
-          gallery = [];
-          if (previousFocus && previousFocus.focus) previousFocus.focus();
-      }
-      overlay.addEventListener('click', function (event) {
-          if (event.target === overlay || event.target === enlarged) closeLightbox();
-      });
-      enlarged.addEventListener('error', closeLightbox);
-      previous.addEventListener('click', function (event) {
-          event.stopPropagation(); showImage(currentIndex - 1);
-      });
-      next.addEventListener('click', function (event) {
-          event.stopPropagation(); showImage(currentIndex + 1);
-      });
-      document.addEventListener('keydown', function (event) {
-          if (!overlay.classList.contains('is-open')) return;
-          if (event.key === 'Escape') closeLightbox();
-          else if (gallery.length > 1 && event.key === 'ArrowRight') {
-              event.preventDefault(); showImage(currentIndex + 1);
-          } else if (gallery.length > 1 && event.key === 'ArrowLeft') {
-              event.preventDefault(); showImage(currentIndex - 1);
-          }
-      });
-
-      document.querySelectorAll('.npf-index img, .entry .post-media img').forEach(function (img) {
-          var parentLink = img.closest('a');
-          if (parentLink) {
-              var href = parentLink.getAttribute('href') || '';
-              if (!/(\.(?:jpe?g|png|gif|webp|avif)(?:[?#]|$)|\/image\/|\/media\/|media\.tumblr\.com)/i.test(href)) return;
-          }
-          img.setAttribute('tabindex', '0');
-          img.setAttribute('role', 'button');
-          img.setAttribute('aria-label', 'Enlarge photograph');
-          function openLightbox(event) {
-              if (event) { event.preventDefault(); event.stopPropagation(); }
-              var photoset = img.closest('.photoset-media');
-              gallery = photoset ? Array.from(photoset.querySelectorAll('.photoset-image img')) : [img];
-              currentIndex = Math.max(0, gallery.indexOf(img));
-              if (!imageSource(img)) return;
-              previousFocus = img;
-              showImage(currentIndex);
-              overlay.classList.add('is-open');
-              overlay.setAttribute('aria-hidden', 'false');
-              document.body.style.overflow = 'hidden';
-              if (gallery.length > 1) overlay.focus();
-          }
-          img.addEventListener('click', openLightbox);
-          img.addEventListener('keydown', function (event) {
-              if (event.key === 'Enter' || event.key === ' ') openLightbox(event);
-          });
-      });
-  });
   </script>
   {/block:IndexPage}
 </body>
-
 </html>
