@@ -732,8 +732,7 @@ ol.notes li.note blockquote {
     top: 50%;
     transform: translateY(-50%);
     width: 22vw;
-    height: auto;
-    max-height: 65vh;
+    height: 65vh; /* replaced by the main photo's height once it has loaded */
     object-fit: cover;
     opacity: 0.48;
     border: 0;
@@ -1155,6 +1154,13 @@ function setUpLightbox() {
         }
         return fullSize || img.currentSrc || img.src;
     }
+    // Give the peeking photos the same height as the main photo.
+    function matchPeekHeight() {
+        if (!overlay.classList.contains('is-gallery') || !enlarged.offsetHeight) return;
+        peekPrev.style.height = peekNext.style.height = enlarged.offsetHeight + 'px';
+    }
+    enlarged.addEventListener('load', matchPeekHeight);
+    window.addEventListener('resize', matchPeekHeight);
     function showImage(index) {
         if (!gallery.length) return;
         currentIndex = (index + gallery.length) % gallery.length;
@@ -1168,6 +1174,7 @@ function setUpLightbox() {
         if (multiple) {
             peekPrev.src = imageSource(gallery[(currentIndex - 1 + gallery.length) % gallery.length]);
             peekNext.src = imageSource(gallery[(currentIndex + 1) % gallery.length]);
+            if (enlarged.complete) matchPeekHeight();
         } else {
             peekPrev.removeAttribute('src');
             peekNext.removeAttribute('src');

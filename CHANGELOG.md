@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2.1
+
+A small bug-fix release.
+
+### Fixed
+
+- Peeking photos in the legacy photoset lightbox now match the height of the main photo. Previously they were sized by width only, so landscape photos appeared much smaller than the main photo.
+
 ## v1.2.0
 
 A bug-fix, standards and cleanup release. The layout and appearance of existing pages are unchanged, apart from the small visible changes listed below.
