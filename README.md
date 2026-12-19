@@ -1,3 +1,5 @@
+![Elsewhere theme on a Tumblr blog](screenshots/elsewhere-light.png)
+
 # Elsewhere
 
 *A minimal, photography-focused Tumblr theme.*
