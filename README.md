@@ -85,7 +85,7 @@ Text-post and custom-page titles use **Title Font** and the theme text colour. T
 
 The controls remain visible on touch devices, where ordinary hover is unavailable. The date and note count below posts are hidden in this mode.
 
-**Disabled:** The hover box is replaced by a row below each post with its relative publication date, note count, and native Reblog and Like buttons. The note count links to the post's notes. The older triangle permalink control is no longer used.
+**Disabled:** The hover box is replaced by a row below each post with its relative publication date, note count, and native Reblog and Like buttons. The note count links to the post's notes.
 
 ## Tumblr compatibility
 
