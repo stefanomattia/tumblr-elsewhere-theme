@@ -17,6 +17,7 @@ Elsewhere gives photographs room to breathe. It supports older Tumblr posts alon
 - Optional captions on the index page; captions remain available on individual post pages.
 - Pagination, tag and search page headings, footer text, and optional social links.
 - Optional tag links on individual post pages.
+- Keyboard navigation on index pages: **j** for the next post, **k** for the previous one.
 - No external JavaScript libraries required by the theme.
 
 ## Installation
@@ -87,6 +88,17 @@ The controls remain visible on touch devices, where ordinary hover is unavailabl
 
 **Disabled:** The hover box is replaced by a row below each post with its relative publication date, note count, and native Reblog and Like buttons. The note count links to the post's notes.
 
+### Keyboard navigation
+
+On index pages (the home page, tag pages and search results), visitors can move through posts with the keyboard, as on the Tumblr dashboard:
+
+- **j** scrolls to the next post.
+- **k** scrolls to the previous post.
+
+Each key press brings the top of the post to the top of the screen, with a small gap above it. On the last post, **j** opens the next page; on the first post, **k** opens the previous page, when those pages exist.
+
+The keys do nothing while the visitor is typing in a text field, while the lightbox is open, or when Cmd, Ctrl or Alt is held, so browser shortcuts keep working. Scrolling is smooth unless the visitor's device is set to reduce motion. There is no setting for this feature; to swap the two keys, change `NEXT_KEY` and `PREVIOUS_KEY` at the start of `setUpKeyNavigation()` in the theme's script.
+
 ## Tumblr compatibility
 
 Elsewhere includes Tumblr's mobile viewport and app headers, page descriptions, contextual page titles, and `{PostTypographyStyles}`. The theme also supports `{CustomCSS}` for additional styles entered through Tumblr's customization interface; these styles load after the theme's own, so they can override it. Pagination is shown only when Tumblr reports pagination, and the footer Ask link is shown only when asks are enabled.
@@ -113,7 +125,7 @@ Check an NPF chat post, a link card with a long title, video and audio embeds, a
 
 ## JavaScript
 
-Elsewhere uses native browser JavaScript, on index pages only, for the lightbox, photoset navigation and swipe gestures, and hover-control positioning. Avatars and reblog-header icons are excluded from the lightbox. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
+Elsewhere uses native browser JavaScript, on index pages only, for the lightbox, photoset navigation and swipe gestures, hover-control positioning, and j/k keyboard navigation. Avatars and reblog-header icons are excluded from the lightbox. It does not import any external JavaScript libraries. Tumblr's native buttons and embedded content may still load resources managed by Tumblr.
 
 ## Compatibility and testing
 
@@ -127,6 +139,7 @@ Tumblr renders legacy and NPF posts differently. Before publishing a new version
 - Each **Appearance** option, including **Match device** with the device in light and dark mode, and Tumblr's controls in the top-right corner.
 - Both **Minimal Look** modes, on desktop and touch devices.
 - Like and Reblog buttons while logged into Tumblr.
+- **j**/**k** navigation on an index page, including at the first and last post and with the lightbox open.
 - The footer credit and its GitHub destination.
 
 On some custom domains, browsers may not recognise Tumblr authentication inside native Like controls. Clicking Like can then open Tumblr's post interface instead of liking in place. This is separate from the theme's own JavaScript.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Elsewhere | A minimal photography-focused Tumblr theme. -->
 <html lang="en" class="appearance-{select:Appearance}">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {MobileAppHeaders}
@@ -568,6 +568,8 @@ strong {
 {block:IndexPage}
 .entry {
     position: relative;
+    /* Space left above a post when j/k scrolls to it. */
+    scroll-margin-top: 20px;
 }
 
 .photo-hover-actions {
@@ -1132,7 +1134,7 @@ img[tabindex="0"]:focus-visible {
 
   </div><!-- /.site-container -->
 
-  <!-- Index pages only: photo hover actions and lightbox -->
+  <!-- Index pages only: photo hover actions, lightbox and j/k navigation -->
   {block:IndexPage}
   <script>
 /* Avatars and reblog-header icons are not photographs. */
@@ -1339,9 +1341,64 @@ function setUpLightbox() {
     });
 }
 
+/* Keyboard navigation, as on the Tumblr dashboard: j scrolls to the next post,
+   k to the previous one. At the last or first post, they open the next or
+   previous page. */
+function setUpKeyNavigation() {
+    var NEXT_KEY = 'j';
+    var PREVIOUS_KEY = 'k';
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function isTyping(target) {
+        return target && (target.isContentEditable ||
+            /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+        if (isTyping(event.target)) return;
+        if (document.querySelector('.npf-lightbox.is-open')) return;
+
+        var key = event.key.toLowerCase();
+        if (key !== NEXT_KEY && key !== PREVIOUS_KEY) return;
+
+        var posts = Array.from(document.querySelectorAll('main .entry'));
+        if (!posts.length) return;
+
+        // The current post is the last one whose top has reached the top of the screen.
+        var current = -1;
+        posts.forEach(function (post, index) {
+            if (post.getBoundingClientRect().top <= 30) current = index;
+        });
+
+        var target = key === NEXT_KEY ? current + 1 : current - 1;
+        // At the bottom of the page the last posts cannot reach the top of the
+        // screen, so j opens the next page from there.
+        var atBottom = window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2;
+        var pageLink;
+        if (target >= posts.length || (key === NEXT_KEY && atBottom)) {
+            pageLink = document.querySelector('.pagination-next a');
+        } else if (target < 0) {
+            pageLink = document.querySelector('.pagination-prev a');
+        }
+
+        event.preventDefault();
+        if (pageLink) {
+            window.location.href = pageLink.href;
+        } else if (target >= 0 && target < posts.length) {
+            posts[target].scrollIntoView({
+                behavior: reduceMotion.matches ? 'auto' : 'smooth',
+                block: 'start'
+            });
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     setUpHoverActions();
     setUpLightbox();
+    setUpKeyNavigation();
 });
   </script>
   {/block:IndexPage}

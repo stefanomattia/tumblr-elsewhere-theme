@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.4.0
+
+A feature release. With the default settings, existing blogs look the same as in v1.3.0, apart from the quote author change below.
+
+### Added
+
+- Keyboard navigation on index pages: **j** scrolls to the next post and **k** to the previous one. At the last or first post, they open the next or previous page. The keys are ignored while typing in a text field, while the lightbox is open, or when Cmd, Ctrl or Alt is held. Scrolling is instant when the visitor's device is set to reduce motion.
+
+### Changed
+
+- Quote post authors are now shown as typed instead of all capitals, still in italics.
+
+### Documentation
+
+- README updated with a Keyboard navigation section, the JavaScript description and a new testing step.
+
 ## v1.3.0
 
 A feature release. With the default settings, existing blogs look the same as in v1.2.1.
