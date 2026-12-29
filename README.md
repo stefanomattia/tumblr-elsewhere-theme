@@ -1,4 +1,3 @@
-![Elsewhere theme on a Tumblr blog](screenshots/elsewhere-light-dark.png)
 
 # Elsewhere
 
@@ -9,6 +8,8 @@
 *A minimal, photography-focused Tumblr theme.*
 
 Elsewhere gives photographs room to breathe. It supports older Tumblr posts alongside Neue Post Format (NPF) content, with optional captions, a lightbox, and two ways to present post controls.
+
+![Elsewhere theme on a Tumblr blog](screenshots/elsewhere-light-dark.png)
 
 ## Features
 
