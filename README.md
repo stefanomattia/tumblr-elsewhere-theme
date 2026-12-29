@@ -2,6 +2,10 @@
 
 # Elsewhere
 
+[![Release](https://img.shields.io/github/v/release/USERNAME/elsewhere?style=flat-square)](https://github.com/USERNAME/elsewhere/releases/latest)
+[![License](https://img.shields.io/github/license/USERNAME/elsewhere?style=flat-square)](https://github.com/USERNAME/elsewhere/blob/main/LICENSE)
+[![Support](https://img.shields.io/badge/support-GitHub%20Issues-lightgrey?style=flat-square)](https://github.com/USERNAME/elsewhere/issues)
+
 *A minimal, photography-focused Tumblr theme.*
 
 Elsewhere gives photographs room to breathe. It supports older Tumblr posts alongside Neue Post Format (NPF) content, with optional captions, a lightbox, and two ways to present post controls.
