@@ -2,9 +2,9 @@
 
 # Elsewhere
 
-[![Release](https://img.shields.io/github/v/release/stefanomattia/elsewhere?style=flat-square)](https://github.com/stefanomattia/elsewhere/releases/latest)
-[![License](https://img.shields.io/github/license/stefanomattia/elsewhere?style=flat-square)](https://github.com/stefanomattia/elsewhere/blob/main/LICENSE)
-[![Support](https://img.shields.io/badge/support-GitHub%20Issues-lightgrey?style=flat-square)](https://github.com/stefanomattia/elsewhere/issues)
+[![Release](https://img.shields.io/github/v/release/stefanomattia/tumblr-elsewhere-theme?style=flat-square)](https://github.com/stefanomattia/tumblr-elsewhere-theme/releases/latest)
+[![License](https://img.shields.io/github/license/stefanomattia/tumblr-elsewhere-theme?style=flat-square)](https://github.com/stefanomattia/tumblr-elsewhere-theme/blob/main/LICENSE)
+[![Support](https://img.shields.io/badge/support-GitHub%20Issues-lightgrey?style=flat-square)](https://github.com/stefanomattia/tumblr-elsewhere-theme/issues)
 
 *A minimal, photography-focused Tumblr theme.*
 
