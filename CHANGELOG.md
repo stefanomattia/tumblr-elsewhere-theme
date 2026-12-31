@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.1] - 2026-12-31
+
+### Fixed
+- NPF video embeds now fill the available post width while
+  maintaining a 16:9 aspect ratio.
+
+### Changed
+- Added author, maintainer, repository, and license information
+  to the theme's HTML header.
+- Preserved the original responsive styling for legacy video posts.
+
 ## v1.4.0
 
 A feature release. With the default settings, existing blogs look the same as in v1.3.0, apart from the quote author change below.
